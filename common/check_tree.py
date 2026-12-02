@@ -125,6 +125,7 @@ print(f"[4] distinct buggy source sets: {len(seen)}/{len(ids)}")
 n_files = n_json = 0
 crlf, nonutf, empty, links, execbad = [], [], [], [], []
 for dp, dn, fs in os.walk(R):
+    dn[:] = [x for x in dn if x != ".git"]
     for d in dn:
         if os.path.islink(os.path.join(dp, d)):
             links.append(os.path.relpath(os.path.join(dp, d), R))
