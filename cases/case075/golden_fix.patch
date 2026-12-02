@@ -1,0 +1,12 @@
+--- a/lc_ctrl_signal_decode.sv
++++ b/lc_ctrl_signal_decode.sv
+@@ -408,7 +408,8 @@
+                             NvmRmaSt,
+                             TokenHashSt,
+                             TokenCheck0St,
+-                            TokenCheck1St})
++                            TokenCheck1St,
++                            PostTransSt})
+       |=>
+       lc_tx_test_true_strict(lc_escalate_en_o))
+ 

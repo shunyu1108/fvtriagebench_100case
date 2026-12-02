@@ -1,0 +1,31 @@
+{
+  "case_id": "case043",
+  "dut": "usbdev_linkstate",
+  "bug_file": "usbdev_linkstate.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_legal_set_member_dropped",
+  "target_assertion": "LincInacStateValid_A",
+  "lines_changed": [
+    "usbdev_linkstate.sv:345"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3010,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case043_buggy.log",
+  "jasper_log_fixed": "logs/case043_fixed.log",
+  "cex_trace_length_jasper": 6020,
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "InactPend is dropped from LincInacStateValid_A's legal set - the same misunderstanding as case042 applied to the inactivity FSM instead of the reset FSM. Confusion mate of case041: identical assertion and identical cex_cycle (3010), but case041 is the RTL reaching an illegal encoding while this is the assertion refusing a legal one.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

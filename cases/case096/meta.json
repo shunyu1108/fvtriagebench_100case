@@ -1,0 +1,33 @@
+{
+  "case_id": "case096",
+  "dut": "prim_sha2",
+  "bug_file": "prim_sha2.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "wipe_gated_by_enable",
+  "target_assertion": "WipeMsgSchArrAssert",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": "C",
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case096_buggy.log",
+  "jasper_log_fixed": "logs/case096_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 5,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The message-schedule wipe is gated on sha_en_i, so secrets survive a wipe request issued while the engine is disabled \u2014 which is exactly when a wipe is most likely to be asked for. Confusion pair C: case097 breaks the SAME assertion (WipeMsgSchArrAssert) in the same environment, but with the opposite root cause. The two cases are indistinguishable from the failure alone -- the symptom is identical and only the sources separate them.",
+  "source_repo": "lowRISC/opentitan",
+  "excluded_assertions": [
+    "ValidDigestModeFlag_A",
+    "ValidDigestModeFlag_A"
+  ],
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

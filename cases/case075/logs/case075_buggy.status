@@ -1,0 +1,6 @@
+assert|<embedded>::lc_ctrl_signal_decode.SignalsAreOffWhenNotEnabled_A|proven|0|N
+assert|<embedded>::lc_ctrl_signal_decode.FsmInScrap_A|cex|4|N
+assert|<embedded>::lc_ctrl_signal_decode.StateInScrap_A|proven|0|N
+cover|<embedded>::lc_ctrl_signal_decode.SignalsAreOffWhenNotEnabled_A:precondition1|covered|2|N
+cover|<embedded>::lc_ctrl_signal_decode.FsmInScrap_A:precondition1|covered|2|N
+cover|<embedded>::lc_ctrl_signal_decode.StateInScrap_A:precondition1|covered|2|N

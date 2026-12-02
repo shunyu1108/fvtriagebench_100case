@@ -1,0 +1,35 @@
+{
+  "case_id": "case028",
+  "dut": "rom_ctrl_fsm",
+  "bug_file": "rom_ctrl_fsm.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_contradicts_spec_done_reporting",
+  "target_assertion": "DoneReportingPerSpec_A",
+  "lines_changed": [
+    "rom_ctrl_fsm.sv:357"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": true,
+  "cex_cycle": 30,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case028_buggy.log",
+  "jasper_log_fixed": "logs/case028_fixed.log",
+  "cex_trace_length_jasper": 60,
+  "buggy_assert_totals": {
+    "total": 15,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The wrong assertion says reaching the terminal Done state implies the digests matched. An RTL-only reader would accept it because the FSM only enters Done via the Checking state, so Done looks like a success terminus; nothing in rom_ctrl_fsm.sv shows that checker_good is an independent result that may be MuBi4False while the FSM still completes.",
+  "spec_evidence": {
+    "doc": "hw/ip/rom_ctrl/doc/theory_of_operation.md:73-74",
+    "quote": "On a match, `pwrmgr_data_o.good` is signalled as `MuBi4True`. In either case, `pwrmgr_data_o.done` goes high when the calculation is complete."
+  },
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

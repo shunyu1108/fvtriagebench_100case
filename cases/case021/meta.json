@@ -1,0 +1,41 @@
+{
+  "case_id": "case021",
+  "dut": "prim_diff_decode",
+  "bug_file": "prim_diff_decode.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "crossed_edge_detector_drivers",
+  "target_assertion": [
+    "RiseCheck_A",
+    "FallCheck_A"
+  ],
+  "lines_changed": [
+    "prim_diff_decode.sv:229",
+    "prim_diff_decode.sv:230"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "swap",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case021_buggy.log",
+  "jasper_log_fixed": "logs/case021_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 2
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The rise_o and fall_o edge-detector expressions are crossed. Per the review correction the target is RiseCheck_A/FallCheck_A, not SigintRiseCheck_A/SigintFallCheck_A: both rise_o and fall_o stay gated by '& ~sigint_o' after the swap, so the Sigint* assertions remain structurally true. Half-fix (rise_o restored only) still fails on FallCheck_A.",
+  "halffix_still_fails": true,
+  "halffix_cex_assertions": [
+    "EventCheck_A",
+    "FallCheck_A"
+  ],
+  "jasper_log_halffix": "logs/case021_halffix.log",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

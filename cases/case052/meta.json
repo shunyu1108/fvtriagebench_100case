@@ -1,0 +1,35 @@
+{
+  "case_id": "case052",
+  "dut": "keymgr_ctrl",
+  "bug_file": "keymgr_ctrl.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_wrong_qualifier_signal",
+  "target_assertion": "StageDisableSel_A",
+  "lines_changed": [
+    "keymgr_ctrl.sv:867"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 17,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case052_buggy.log",
+  "jasper_log_fixed": "logs/case052_fixed.log",
+  "cex_trace_length_jasper": 34,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The !en_i qualifier is replaced with the WRONG signal, !op_start_i, so the assertion checks a different situation entirely - it demands Disable whenever no operation is starting, which is not what the module guarantees. This is a MISDIRECTING mutation, not a strengthening one, per the case036 lesson. Confusion mate of case051: same assertion, opposite ground truth, but note the cex_cycle differs sharply (2 vs 14).",
+  "excluded_assertions": [
+    "DataEnDis_A",
+    "DataEn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

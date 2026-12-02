@@ -1,0 +1,11 @@
+--- a/prim_arbiter_tree.sv
++++ b/prim_arbiter_tree.sv
+@@ -210,7 +210,7 @@
+   `ASSERT(RoundRobin_A,
+       ##1 valid_o && ready_i && $past(ready_i) && $past(valid_o) &&
+       |(req_i & ~((N'(1) << $past(idx_o)+1) - 1)) |->
+-      idx_o > $past(idx_o, 2))
++      idx_o > $past(idx_o))
+   // we can only grant one requester at a time
+   `ASSERT(CheckHotOne_A, $onehot0(gnt_o))
+   // A grant implies that the sink is ready

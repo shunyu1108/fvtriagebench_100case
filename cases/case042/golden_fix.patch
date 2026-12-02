@@ -1,0 +1,11 @@
+--- a/usbdev_linkstate.sv
++++ b/usbdev_linkstate.sv
+@@ -284,7 +284,7 @@
+     endcase
+   end
+ 
+-  `ASSERT(LinkRstStateValid_A, link_rst_state_q inside {NoRst, RstCnt}, clk_48mhz_i)
++  `ASSERT(LinkRstStateValid_A, link_rst_state_q inside {NoRst, RstCnt, RstPend}, clk_48mhz_i)
+ 
+   assign link_reset_o = link_reset;
+ 

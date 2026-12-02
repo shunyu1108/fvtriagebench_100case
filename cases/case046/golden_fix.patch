@@ -1,0 +1,11 @@
+--- a/sysrst_ctrl_detect.sv
++++ b/sysrst_ctrl_detect.sv
+@@ -91,7 +91,7 @@
+ 
+   logic cnt_en, cnt_clr;
+   logic [TimerWidth-1:0] cnt_d, cnt_q;
+-  assign cnt_d = (cnt_clr) ? cnt_q        :
++  assign cnt_d = (cnt_clr) ? '0           :
+                  (cnt_en)  ? cnt_q + 1'b1 :
+                              cnt_q;
+ 

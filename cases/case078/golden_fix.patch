@@ -1,0 +1,11 @@
+--- a/tlul_sram_byte.sv
++++ b/tlul_sram_byte.sv
+@@ -163,7 +163,7 @@
+     assign wr_txn = (tl_i.a_opcode == PutFullData) | (tl_i.a_opcode == PutPartialData);
+ 
+     assign byte_req_ack = byte_wr_txn & a_ack & ~error_i;
+-    assign byte_wr_txn = tl_i.a_valid & ~|tl_i.a_mask & wr_txn;
++    assign byte_wr_txn = tl_i.a_valid & ~&tl_i.a_mask & wr_txn;
+ 
+     // Alert generation.
+     assign alert_o = readback_err | sync_fifo_a_size_outputs_mismatch |

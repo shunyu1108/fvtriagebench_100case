@@ -1,0 +1,11 @@
+--- a/sysrst_ctrl_detect.sv
++++ b/sysrst_ctrl_detect.sv
+@@ -208,7 +208,7 @@
+           state_d = IdleSt;
+         // Otherwise keep the event detected output signal high.
+         end else begin
+-          event_detected_o = 1'b0;
++          event_detected_o = 1'b1;
+         end
+       end
+       ////////////////////////////////////////////

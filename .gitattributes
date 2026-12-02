@@ -1,0 +1,5 @@
+# the benchmark compares sources byte for byte (golden patches, fixed == orig): never convert line endings
+* text=auto eol=lf
+*.xlsx binary
+*.gz binary
+*.zip binary

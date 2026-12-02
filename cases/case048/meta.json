@@ -1,0 +1,36 @@
+{
+  "case_id": "case048",
+  "dut": "tlul_sram_byte",
+  "bug_file": "tlul_sram_byte.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "byte_write_skips_read_phase",
+  "target_assertion": "ByteAccessStateChange_A",
+  "lines_changed": [
+    "tlul_sram_byte.sv:299"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case048_buggy.log",
+  "jasper_log_fixed": "logs/case048_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 12,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "A sub-word write jumps straight to StWriteCmd instead of StWaitRd, skipping the read half of the read-modify-write. ENV CAVEAT: this environment is PARTIAL - its pristine baseline is 8/12, the other four assertions being readback properties a standalone proof cannot establish. The fixed run reproduces that baseline exactly; acceptance is 'everything the baseline proves still proves', which all 8 do.",
+  "excluded_assertions": [
+    "ReadbackDataImmediatelyAvailable_A",
+    "WRCollisionDuringReadBack_A",
+    "WrReadBackInitPendingTxn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,11 @@
+--- a/keymgr_ctrl.sv
++++ b/keymgr_ctrl.sv
+@@ -864,7 +864,7 @@
+                              (SyncFaultLastIdx + AsyncFaultLastIdx))
+ 
+   // stage select should always be Disable whenever it is not enabled
+-  `ASSERT(StageDisableSel_A, !op_start_i |-> stage_sel_o == Disable)
++  `ASSERT(StageDisableSel_A, !en_i |-> stage_sel_o == Disable)
+ 
+   // Unless it is a legal command, only select disable
+   `ASSERT(InitLegalCommands_A, op_start_i & en_i & state_q inside {StCtrlInit} &

@@ -1,0 +1,35 @@
+{
+  "case_id": "case054",
+  "dut": "keymgr_ctrl",
+  "bug_file": "keymgr_ctrl.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_wrong_state_qualifier",
+  "target_assertion": "InitLegalCommands_A",
+  "lines_changed": [
+    "keymgr_ctrl.sv:870"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 18,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case054_buggy.log",
+  "jasper_log_fixed": "logs/case054_fixed.log",
+  "cex_trace_length_jasper": 36,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The state qualifier names StCtrlCreatorRootKey instead of StCtrlInit, so the init-command rule is applied to a state that legitimately permits other operations. MISDIRECTING mutation. Confusion mate of case053: same assertion, opposite ground truth, and the two are hard to separate by blast radius since the DUT twin adds only one extra failure.",
+  "excluded_assertions": [
+    "DataEnDis_A",
+    "DataEn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,11 @@
+--- a/prim_packer.sv
++++ b/prim_packer.sv
+@@ -199,7 +199,7 @@
+       end
+       2'b 11: begin
+         // both : shift the concat_data
+-        stored_data_next = concat_data[ConcatW-1:OutW+1];
++        stored_data_next = concat_data[ConcatW-1:OutW];
+         stored_mask_next = concat_mask[ConcatW-1:OutW];
+       end
+       default: begin

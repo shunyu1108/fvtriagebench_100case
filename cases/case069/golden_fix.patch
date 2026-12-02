@@ -1,0 +1,17 @@
+--- a/lc_ctrl_fsm.sv
++++ b/lc_ctrl_fsm.sv
+@@ -870,12 +870,12 @@
+   `ASSERT(SecCmCFITerminal0_A,
+       fsm_state_q == PostTransSt
+       |=>
+-      fsm_state_q inside {PostTransSt})
++      fsm_state_q inside {PostTransSt, InvalidSt, EscalateSt})
+ 
+   `ASSERT(SecCmCFITerminal1_A,
+       fsm_state_q == ScrapSt
+       |=>
+-      fsm_state_q inside {ScrapSt})
++      fsm_state_q inside {ScrapSt, InvalidSt, EscalateSt})
+ 
+   `ASSERT(SecCmCFITerminal2_A,
+       fsm_state_q == EscalateSt

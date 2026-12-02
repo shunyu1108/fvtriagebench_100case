@@ -1,0 +1,13 @@
+--- a/prim_diff_decode.sv
++++ b/prim_diff_decode.sv
+@@ -226,8 +226,8 @@
+     assign level_d = level_o;
+ 
+     // detect level transitions
+-    assign rise_o  = ( diff_pq & ~diff_pi) & ~sigint_o;
+-    assign fall_o  = (~diff_pq &  diff_pi) & ~sigint_o;
++    assign rise_o  = (~diff_pq &  diff_pi) & ~sigint_o;
++    assign fall_o  = ( diff_pq & ~diff_pi) & ~sigint_o;
+     assign event_o = rise_o | fall_o;
+ 
+     always_ff @(posedge clk_i or negedge rst_ni) begin : p_edge_reg

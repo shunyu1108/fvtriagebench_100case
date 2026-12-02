@@ -1,0 +1,39 @@
+{
+  "case_id": "case006",
+  "dut": "prim_arbiter_tree",
+  "bug_file": "prim_arbiter_tree.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "round_robin_pointer_off_by_one",
+  "target_assertion": "RoundRobin_A",
+  "lines_changed": [
+    "prim_arbiter_tree.sv:129"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case006_buggy.log",
+  "jasper_log_fixed": "logs/case006_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_tree_tb.i_prim_arbiter_tree.RoundRobin_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 21,
+    "cex": 9,
+    "proven": 12
+  },
+  "buggy_collateral_failures": [
+    "Fairness_A",
+    "NoStarvation_A"
+  ],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "The '& ~ready_i' term was dropped from the priority-mask update, so the just-granted index stays inside the priority mask instead of being stepped over: the round-robin pointer fails to advance past the winner.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

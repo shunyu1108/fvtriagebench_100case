@@ -1,0 +1,12 @@
+assert|<embedded>::aes_control_fsm.AesModeValid|proven|0|N
+assert|<embedded>::aes_control_fsm.AesOpValid|proven|0|N
+assert|<embedded>::aes_control_fsm.AesCiphOpValid|proven|0|PRE
+assert|<embedded>::aes_control_fsm.AesControlStateValid|cex|4|N
+cover|<embedded>::aes_control_fsm.AesModeValid:precondition1|covered|2|N
+cover|<embedded>::aes_control_fsm.AesOpValid:precondition1|covered|2|N
+cover|<embedded>::aes_control_fsm.AesCiphOpValid:precondition1|covered|2|N
+cover|<embedded>::aes_control_fsm.AesControlStateValid:precondition1|covered|2|N
+cover|<embedded>::aes_control_fsm.u_env_assume.ModeLegal_M:precondition1|covered|2|N
+cover|<embedded>::aes_control_fsm.u_env_assume.OpLegal_M:precondition1|covered|2|N
+assume|<embedded>::aes_control_fsm.u_env_assume.ModeLegal_M|temporary|-|-
+assume|<embedded>::aes_control_fsm.u_env_assume.OpLegal_M|temporary|-|-

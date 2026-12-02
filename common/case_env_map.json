@@ -1,0 +1,402 @@
+{
+ "case001": [
+  "run_fpv.sh",
+  "prim_count"
+ ],
+ "case002": [
+  "run_fpv.sh",
+  "prim_fifo_sync"
+ ],
+ "case003": [
+  "run_fpv.sh",
+  "prim_arbiter_fixed"
+ ],
+ "case004": [
+  "run_fpv.sh",
+  "prim_count"
+ ],
+ "case005": [
+  "run_fpv.sh",
+  "prim_fifo_sync"
+ ],
+ "case006": [
+  "run_fpv.sh",
+  "prim_arbiter_tree"
+ ],
+ "case007": [
+  "run_fpv.sh",
+  "prim_arbiter_tree"
+ ],
+ "case008": [
+  "run_fpv.sh",
+  "prim_count"
+ ],
+ "case009": [
+  "run_fpv.sh",
+  "prim_packer"
+ ],
+ "case010": [
+  "run_fpv.sh",
+  "prim_arbiter_tree"
+ ],
+ "case011": [
+  "run_fpv.sh",
+  "prim_arbiter_ppc"
+ ],
+ "case012": [
+  "run_fpv.sh",
+  "prim_packer"
+ ],
+ "case013": [
+  "run_fpv.sh",
+  "prim_diff_decode"
+ ],
+ "case014": [
+  "run_env.sh",
+  "rom_ctrl_fsm"
+ ],
+ "case015": [
+  "run_env.sh",
+  "rom_ctrl_fsm"
+ ],
+ "case016": [
+  "run_env.sh",
+  "csrng_cmd_stage"
+ ],
+ "case017": [
+  "run_env.sh",
+  "hmac_core"
+ ],
+ "case018": [
+  "run_env.sh",
+  "csrng_cmd_stage"
+ ],
+ "case019": [
+  "run_env.sh",
+  "rom_ctrl_fsm"
+ ],
+ "case020": [
+  "run_env.sh",
+  "csrng_cmd_stage"
+ ],
+ "case021": [
+  "run_fpv.sh",
+  "prim_diff_decode"
+ ],
+ "case022": [
+  "run_env.sh",
+  "prim_alert_sender"
+ ],
+ "case023": [
+  "run_env.sh",
+  "prim_esc_receiver"
+ ],
+ "case024": [
+  "run_env.sh",
+  "rom_ctrl_fsm"
+ ],
+ "case025": [
+  "run_fpv.sh",
+  "prim_arbiter_fixed"
+ ],
+ "case026": [
+  "run_fpv.sh",
+  "prim_diff_decode"
+ ],
+ "case027": [
+  "run_env.sh",
+  "prim_esc_receiver"
+ ],
+ "case028": [
+  "run_env.sh",
+  "rom_ctrl_fsm"
+ ],
+ "case029": [
+  "run_env.sh",
+  "hmac_core"
+ ],
+ "case030": [
+  "run_env.sh",
+  "prim_lfsr"
+ ],
+ "case031": [
+  "run_env.sh",
+  "prim_esc_receiver"
+ ],
+ "case032": [
+  "run_env.sh",
+  "prim_lfsr"
+ ],
+ "case033": [
+  "run_env.sh",
+  "prim_mubi4_sync"
+ ],
+ "case034": [
+  "run_env.sh",
+  "prim_mubi4_sync"
+ ],
+ "case035": [
+  "run_env.sh",
+  "prim_reg_cdc_arb"
+ ],
+ "case036": [
+  "run_env.sh",
+  "prim_reg_cdc_arb"
+ ],
+ "case037": [
+  "run_env.sh",
+  "prim_esc_receiver"
+ ],
+ "case038": [
+  "run_env.sh",
+  "sysrst_ctrl_detect"
+ ],
+ "case039": [
+  "run_env.sh",
+  "sysrst_ctrl_detect"
+ ],
+ "case040": [
+  "run_env.sh",
+  "tlul_adapter_sram"
+ ],
+ "case041": [
+  "run_env.sh",
+  "usbdev_linkstate"
+ ],
+ "case042": [
+  "run_env.sh",
+  "usbdev_linkstate"
+ ],
+ "case043": [
+  "run_env.sh",
+  "usbdev_linkstate"
+ ],
+ "case044": [
+  "run_env.sh",
+  "tlul_adapter_sram"
+ ],
+ "case045": [
+  "run_env.sh",
+  "sysrst_ctrl_detect"
+ ],
+ "case046": [
+  "run_env.sh",
+  "sysrst_ctrl_detect"
+ ],
+ "case047": [
+  "run_env.sh",
+  "sysrst_ctrl_detect"
+ ],
+ "case048": [
+  "run_env.sh",
+  "tlul_sram_byte"
+ ],
+ "case049": [
+  "run_env.sh",
+  "tlul_sram_byte"
+ ],
+ "case050": [
+  "run_env.sh",
+  "tlul_sram_byte"
+ ],
+ "case051": [
+  "run_env.sh",
+  "keymgr_ctrl"
+ ],
+ "case052": [
+  "run_env.sh",
+  "keymgr_ctrl"
+ ],
+ "case053": [
+  "run_env.sh",
+  "keymgr_ctrl"
+ ],
+ "case054": [
+  "run_env.sh",
+  "keymgr_ctrl"
+ ],
+ "case055": [
+  "run_env.sh",
+  "usbdev_linkstate"
+ ],
+ "case056": [
+  "run_env.sh",
+  "usbdev_linkstate"
+ ],
+ "case057": [
+  "run_env.sh",
+  "sysrst_ctrl_detect"
+ ],
+ "case058": [
+  "run_env.sh",
+  "lc_ctrl_signal_decode"
+ ],
+ "case059": [
+  "run_env.sh",
+  "lc_ctrl_signal_decode"
+ ],
+ "case060": [
+  "run_env.sh",
+  "lc_ctrl_fsm"
+ ],
+ "case061": [
+  "run_env.sh",
+  "lc_ctrl_fsm"
+ ],
+ "case062": [
+  "run_env.sh",
+  "lc_ctrl_fsm"
+ ],
+ "case063": [
+  "run_env.sh",
+  "lc_ctrl_fsm"
+ ],
+ "case064": [
+  "run_env.sh",
+  "tlul_sram_byte"
+ ],
+ "case065": [
+  "run_env.sh",
+  "edn_main_sm"
+ ],
+ "case066": [
+  "run_env.sh",
+  "keymgr_ctrl"
+ ],
+ "case067": [
+  "run_env.sh",
+  "keymgr_ctrl"
+ ],
+ "case068": [
+  "run_env.sh",
+  "lc_ctrl_fsm"
+ ],
+ "case069": [
+  "run_env.sh",
+  "lc_ctrl_fsm"
+ ],
+ "case070": [
+  "run_env.sh",
+  "aes_control_fsm"
+ ],
+ "case071": [
+  "run_env.sh",
+  "aes_control_fsm"
+ ],
+ "case072": [
+  "run_env.sh",
+  "lc_ctrl_signal_decode"
+ ],
+ "case073": [
+  "run_env.sh",
+  "lc_ctrl_signal_decode"
+ ],
+ "case074": [
+  "run_env.sh",
+  "lc_ctrl_signal_decode"
+ ],
+ "case075": [
+  "run_env.sh",
+  "lc_ctrl_signal_decode"
+ ],
+ "case076": [
+  "run_env.sh",
+  "edn_ack_sm"
+ ],
+ "case077": [
+  "run_env.sh",
+  "tlul_sram_byte"
+ ],
+ "case078": [
+  "run_env.sh",
+  "tlul_sram_byte"
+ ],
+ "case079": [
+  "run_env.sh",
+  "edn_ack_sm"
+ ],
+ "case080": [
+  "run_env.sh",
+  "aes_control_fsm"
+ ],
+ "case081": [
+  "run_env.sh",
+  "cc_rr_arb_tree"
+ ],
+ "case082": [
+  "run_env.sh",
+  "cc_stream_to_mem"
+ ],
+ "case083": [
+  "run_env.sh",
+  "cc_fifo"
+ ],
+ "case084": [
+  "run_env.sh",
+  "cc_fifo"
+ ],
+ "case085": [
+  "run_env.sh",
+  "cc_fifo"
+ ],
+ "case086": [
+  "run_env.sh",
+  "prim_alert_receiver"
+ ],
+ "case087": [
+  "run_env.sh",
+  "prim_alert_receiver"
+ ],
+ "case088": [
+  "run_env.sh",
+  "prim_alert_receiver"
+ ],
+ "case089": [
+  "run_env.sh",
+  "prim_alert_receiver"
+ ],
+ "case090": [
+  "run_env.sh",
+  "sha3pad"
+ ],
+ "case091": [
+  "run_env.sh",
+  "sha3pad"
+ ],
+ "case092": [
+  "run_env.sh",
+  "sha3pad"
+ ],
+ "case093": [
+  "run_env.sh",
+  "sha3pad"
+ ],
+ "case094": [
+  "run_env.sh",
+  "sha3pad"
+ ],
+ "case095": [
+  "run_env.sh",
+  "sha3pad"
+ ],
+ "case096": [
+  "run_env.sh",
+  "prim_sha2"
+ ],
+ "case097": [
+  "run_env.sh",
+  "prim_sha2"
+ ],
+ "case098": [
+  "run_env.sh",
+  "prim_sha2"
+ ],
+ "case099": [
+  "run_env.sh",
+  "prim_sha2"
+ ],
+ "case100": [
+  "run_env.sh",
+  "prim_sha2"
+ ]
+}

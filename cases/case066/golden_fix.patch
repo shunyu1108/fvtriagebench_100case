@@ -1,0 +1,11 @@
+--- a/keymgr_ctrl.sv
++++ b/keymgr_ctrl.sv
+@@ -569,7 +569,7 @@
+         // when generating, select creator data input
+         // when advancing, select owner intermediate key as target
+         // when disabling, select random data input
+-        stage_sel_o = disable_sel ? OwnerInt :
++        stage_sel_o = disable_sel ? Disable  :
+                       advance_sel ? OwnerInt : Creator;
+ 
+         if (!en_i || inv_state) begin

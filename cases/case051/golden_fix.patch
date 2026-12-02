@@ -1,0 +1,11 @@
+--- a/keymgr_ctrl.sv
++++ b/keymgr_ctrl.sv
+@@ -466,7 +466,7 @@
+     invalid_op = '0;
+ 
+     // data update and select signals
+-    stage_sel_o = Creator;
++    stage_sel_o = Disable;
+ 
+     // indication that state is disabled
+     disabled = 1'b0;

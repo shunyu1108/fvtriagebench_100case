@@ -1,0 +1,15 @@
+assert|<embedded>::cc_stream_to_mem.gen_buf_asserts.memory_response_lost|proven|0|N
+assert|<embedded>::cc_stream_to_mem.gen_buf_asserts.counter_underflowed|proven|0|N
+assert|<embedded>::cc_stream_to_mem.gen_buf_asserts.counter_overflowed|cex|8|N
+assert|<embedded>::cc_stream_to_mem.gen_buf.i_resp_buf.fifo_i.full_write|proven|0|PRE
+assert|<embedded>::cc_stream_to_mem.gen_buf.i_resp_buf.fifo_i.empty_read|proven|0|PRE
+cover|<embedded>::cc_stream_to_mem.gen_buf_asserts.memory_response_lost:precondition1|covered|4|N
+cover|<embedded>::cc_stream_to_mem.gen_buf_asserts.counter_underflowed:precondition1|covered|4|N
+cover|<embedded>::cc_stream_to_mem.gen_buf_asserts.counter_overflowed:precondition1|covered|8|N
+cover|<embedded>::cc_stream_to_mem.gen_buf.i_resp_buf.fifo_i.full_write:precondition1|covered|8|N
+cover|<embedded>::cc_stream_to_mem.gen_buf.i_resp_buf.fifo_i.empty_read:precondition1|covered|4|N
+cover|<embedded>::cc_stream_to_mem.u_env_assume.RespOnlyWhenRoom_M:precondition1|covered|4|N
+cover|<embedded>::cc_stream_to_mem.u_env_assume.RespOnlyWhenRequested_M:precondition1|covered|4|N
+assume|<embedded>::cc_stream_to_mem.u_env_assume.RespOnlyWhenRoom_M|temporary|-|-
+assume|<embedded>::cc_stream_to_mem.u_env_assume.RespOnlyWhenRequested_M|temporary|-|-
+assume|<embedded>::cc_stream_to_mem.u_env_assume.NoClear_M|temporary|-|-

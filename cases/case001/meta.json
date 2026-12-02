@@ -1,0 +1,41 @@
+{
+  "case_id": "case001",
+  "dut": "prim_count",
+  "bug_file": "prim_count.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "counter_saturation_limit_swap",
+  "target_assertion": "IncrUpCnt_A",
+  "lines_changed": [
+    "prim_count.sv:108",
+    "prim_count.sv:109"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case001_buggy.log",
+  "jasper_log_fixed": "logs/case001_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "target_cex_instances": [
+    "<embedded>::prim_count_tb.u_counter.g_check_incr.IncrUpCnt_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 4,
+    "proven": 10
+  },
+  "buggy_collateral_failures": [
+    "DecrDnCnt_A",
+    "DecrUpCnt_A",
+    "IncrDnCnt_A"
+  ],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Saturation limits swapped: on overflow the counter clamps to 0 and on underflow to all-ones. The swap is symmetric across the primary and secondary counters, so the sum invariant still holds and err_d stays low, which keeps the disable_iff-guarded assertions live. REDESIGNED (the withdrawn attempt is not shipped).",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

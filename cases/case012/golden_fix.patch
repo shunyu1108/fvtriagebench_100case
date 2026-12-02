@@ -1,0 +1,11 @@
+--- a/prim_packer.sv
++++ b/prim_packer.sv
+@@ -323,7 +323,7 @@
+           |-> $stable(data_i) && $stable(mask_i))
+ 
+   `ASSERT(FlushFollowedByDone_A,
+-          ##1 $rose(flush_i) && !flush_done_o |-> ##1 flush_done_o)
++          ##1 $rose(flush_i) && !flush_done_o |-> !flush_done_o [*0:$] ##1 flush_done_o)
+ 
+   // If not acked, valid_o should keep asserting
+   `ASSERT(ValidOPairedWidthReadyI_A,

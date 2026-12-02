@@ -1,0 +1,10 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -278,7 +278,6 @@
+     if (state_q == Error) begin
+       // In case we are in the Error state we must ignore the local escalate and enable signals.
+       cmd_stage_sm_err_o = 1'b1;
+-      state_d = Idle;
+     end else if (local_escalate) begin
+       // In case local escalate is high we must transition to the error state.
+       state_d = Error;

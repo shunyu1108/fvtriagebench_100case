@@ -1,0 +1,11 @@
+--- a/edn_ack_sm.sv
++++ b/edn_ack_sm.sv
+@@ -84,7 +84,7 @@
+       end
+       AckPls: begin
+         ack_o = 1'b1;
+-        state_d = Error;
++        state_d = Idle;
+       end
+       Error: begin
+         ack_sm_err_o = 1'b1;

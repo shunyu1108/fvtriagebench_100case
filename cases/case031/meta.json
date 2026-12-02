@@ -1,0 +1,31 @@
+{
+  "case_id": "case031",
+  "dut": "prim_esc_receiver",
+  "bug_file": "prim_esc_receiver.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "wrong_fsm_reset_state",
+  "target_assertion": "PingRespCheck_A",
+  "lines_changed": [
+    "prim_esc_receiver.sv:257"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 5,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case031_buggy.log",
+  "jasper_log_fixed": "logs/case031_fixed.log",
+  "cex_trace_length_jasper": 10,
+  "buggy_assert_totals": {
+    "total": 60,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The escalation receiver's FSM resets into Check instead of Idle, so the first ping after reset is not answered with the expected response edge pair. RETARGETED: the brief named SigIntCheck1_A, but that assertion cannot fail from a reset-value change - the FSM forces the SigInt state on a detected integrity error regardless of where it started, so SigIntCheck1_A still proves. PingRespCheck_A is what the wrong reset state actually breaks.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,11 @@
+--- a/sysrst_ctrl_detect.sv
++++ b/sysrst_ctrl_detect.sv
+@@ -100,7 +100,7 @@
+   logic [TimerWidth-1:0] thresh;
+   assign thresh = (thresh_sel) ? TimerWidth'(cfg_detect_timer_i) :
+                                  TimerWidth'(cfg_debounce_timer_i);
+-  assign cnt_done = (cnt_q > thresh);
++  assign cnt_done = (cnt_q >= thresh);
+ 
+   always_ff @(posedge clk_i or negedge rst_ni) begin : p_cnt_reg
+     if (!rst_ni) begin

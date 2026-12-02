@@ -1,0 +1,36 @@
+{
+  "case_id": "case011",
+  "dut": "prim_arbiter_ppc",
+  "bug_file": "prim_arbiter_ppc.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_wrong_signal_referenced",
+  "target_assertion": "CheckHotOne_A",
+  "lines_changed": [
+    "prim_arbiter_ppc.sv:134"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case011_buggy.log",
+  "jasper_log_fixed": "logs/case011_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_ppc_tb.i_prim_arbiter_ppc.CheckHotOne_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 21,
+    "cex": 1,
+    "proven": 20
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "$onehot0 is applied to req_i instead of gnt_o; req_i is a free input that may legitimately have several bits set.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

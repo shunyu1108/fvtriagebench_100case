@@ -1,0 +1,13 @@
+--- a/rom_ctrl_fsm.sv
++++ b/rom_ctrl_fsm.sv
+@@ -355,7 +355,8 @@
+   `ASSERT(CounterLntImpliesKmacRomVldO_A,
+           state_q == ReadingLow && counter_lnt -> kmac_rom_vld_o)
+ 
+-  // Reaching the terminal Done state means the ROM check has PASSED.
+-  `ASSERT(DoneReportingPerSpec_A, (state_q == Done) |-> mubi4_test_true_loose(checker_good))
++  // Done is reported once the calculation is complete, whether or not the
++  // digests matched (rom_ctrl theory_of_operation.md).
++  `ASSERT(DoneReportingPerSpec_A, (state_q == Done) |-> mubi4_test_true_loose(in_state_done))
+ 
+ endmodule

@@ -1,0 +1,36 @@
+{
+  "case_id": "case003",
+  "dut": "prim_arbiter_fixed",
+  "bug_file": "prim_arbiter_fixed.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_temporal_operator",
+  "target_assertion": "GntImpliesReady_A",
+  "lines_changed": [
+    "prim_arbiter_fixed.sv:151"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case003_buggy.log",
+  "jasper_log_fixed": "logs/case003_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_fixed_tb.i_prim_arbiter_fixed.GntImpliesReady_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 10,
+    "cex": 1,
+    "proven": 9
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "|-> changed to |=>, so the assertion demands ready_i one cycle after the grant instead of in the same cycle. ready_i is a free input, so the delayed obligation is unsatisfiable.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

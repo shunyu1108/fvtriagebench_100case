@@ -1,0 +1,11 @@
+--- a/prim_fifo_sync.sv
++++ b/prim_fifo_sync.sv
+@@ -209,7 +209,7 @@
+     end
+ 
+     `ASSERT(depthShallNotExceedParamDepth, !empty |-> depth_o <= DepthW'(Depth))
+-    `ASSERT(OnlyRvalidWhenNotUnderRst_A, rvalid_o)
++    `ASSERT(OnlyRvalidWhenNotUnderRst_A, rvalid_o -> ~under_rst)
+   end // block: gen_normal_fifo
+ 
+ 

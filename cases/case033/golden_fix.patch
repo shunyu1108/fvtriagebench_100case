@@ -1,0 +1,11 @@
+--- a/prim_mubi4_sync.sv
++++ b/prim_mubi4_sync.sv
+@@ -121,7 +121,7 @@
+               rst_ni |-> ##[3:4] sig_unstable || mubi_o == {NumCopies{$past(mubi_in_sva_q, 2)}})
+ `endif
+     end else begin : gen_no_stable_chks
+-      assign mubi = mubi_sync ^ MuBi4Width'(1);
++      assign mubi = mubi_sync;
+ `ifdef INC_ASSERT
+       mubi4_t mubi_in_sva_q;
+       always_ff @(posedge clk_i) begin

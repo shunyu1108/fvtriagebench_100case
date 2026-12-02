@@ -1,0 +1,11 @@
+--- a/prim_sha2.sv
++++ b/prim_sha2.sv
+@@ -200,7 +200,7 @@
+     always_comb begin : compute_w_256
+       // ~MultimodeEn
+       w256_d = w256_q;
+-      if (wipe_secret_i && sha_en_i) begin
++      if (wipe_secret_i) begin
+         w256_d = {16{wipe_v_i}};
+       end else if (!sha_en_i || hash_go) begin
+         w256_d = '0;

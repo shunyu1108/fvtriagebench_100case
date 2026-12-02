@@ -1,0 +1,12 @@
+--- a/prim_alert_receiver.sv
++++ b/prim_alert_receiver.sv
+@@ -297,8 +297,7 @@
+           clk_i, !rst_ni || init_trig_i || state_q inside {InitReq, InitAckWait})
+ 
+   // ping response implies it has been requested
+-  `ASSERT(PingResponse0_A,
+-          ping_ok_o && (state_q inside {Pause0, Pause1}) |-> ping_pending_q)
++  `ASSERT(PingResponse0_A, ping_ok_o |-> ping_pending_q)
+   // correctly latch ping request
+   `ASSERT(PingPending_A, ##1 $rose(ping_req_i) |=> ping_pending_q)
+ 

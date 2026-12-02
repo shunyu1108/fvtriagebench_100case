@@ -1,0 +1,11 @@
+--- a/tlul_sram_byte.sv
++++ b/tlul_sram_byte.sv
+@@ -861,7 +861,7 @@
+     assign unused_tl = |tl_sram_i.d_size;
+ 
+     // when byte access detected, go to wait read
+-    `ASSERT(ByteAccessStateChange_A, a_ack & wr_txn & ~&tl_i.a_mask |=>
++    `ASSERT(ByteAccessStateChange_A, a_ack & wr_txn & ~&tl_i.a_mask & ~error_i |=>
+       state_q inside {StWaitRd})
+     // when in wait for read, a successful response should move to write phase
+     `ASSERT(ReadCompleteStateChange_A,

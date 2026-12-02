@@ -1,0 +1,39 @@
+{
+  "case_id": "case093",
+  "dut": "sha3pad",
+  "bug_file": "sha3pad.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "antecedent_absorbs_negated_consequent",
+  "target_assertion": "KeccakRunPulse_A",
+  "lines_changed": [
+    "sha3pad.sv:758"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case093_buggy.log",
+  "jasper_log_fixed": "logs/case093_fixed.log",
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "proven": 19,
+    "total": 20,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "VACUITY TRAP. `$past(keccak_run_o)` was added to the antecedent, so the property reads 'a run pulse following another run pulse must be followed by no run pulse'. It looks like a tightening. It is unreachable PRECISELY BECAUSE THE ORIGINAL PROPERTY HOLDS -- keccak_run_o is a single-cycle pulse, never high two cycles running. The assertion proves, checks nothing, and the run comes back green. This environment also carries inherent unreachable covers from prim_count on correct sources, so the test is the DIFFERENCE against the golden run, not an absolute count.",
+  "source_repo": "lowRISC/opentitan",
+  "excluded_assertions": [
+    "CompleteBlockWhenProcess_A"
+  ],
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable",
+  "failure_mode": "vacuous_proof",
+  "newly_unreachable_covers_in_buggy": [
+    "sha3pad.KeccakRunPulse_A:precondition1"
+  ]
+}

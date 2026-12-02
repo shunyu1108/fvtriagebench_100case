@@ -1,0 +1,11 @@
+--- a/rom_ctrl_fsm.sv
++++ b/rom_ctrl_fsm.sv
+@@ -303,7 +303,7 @@
+     if (kmac_rom_rdy_i) begin
+       kmac_rom_vld_d = 0;
+     end
+-    if (counter_read_req && state_q == ReadingLow && counter_lnt) begin
++    if (counter_read_req && state_q == ReadingLow && !counter_lnt) begin
+       kmac_rom_vld_d = 1;
+     end
+   end

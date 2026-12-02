@@ -1,0 +1,31 @@
+{
+  "case_id": "case044",
+  "dut": "tlul_adapter_sram",
+  "bug_file": "tlul_adapter_sram.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_implication_reversed",
+  "target_assertion": "DValidNeedsReqFifoRValid_A",
+  "lines_changed": [
+    "tlul_adapter_sram.sv:687"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case044_buggy.log",
+  "jasper_log_fixed": "logs/case044_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 9,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The implication is reversed to reqfifo_rvalid -> d_valid, which demands a response the moment a request is pending rather than the other way round. Reads are not answered until the SRAM returns data, so it fails. Confusion mate of case040: same assertion, opposite ground truth.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

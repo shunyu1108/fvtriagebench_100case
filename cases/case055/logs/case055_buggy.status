@@ -1,0 +1,6 @@
+assert|<embedded>::usbdev_linkstate.LinkStateValid_A|cex|16|N
+assert|<embedded>::usbdev_linkstate.LinkRstStateValid_A|proven|0|N
+assert|<embedded>::usbdev_linkstate.LincInacStateValid_A|proven|0|N
+cover|<embedded>::usbdev_linkstate.LinkStateValid_A:precondition1|covered|16|N
+cover|<embedded>::usbdev_linkstate.LinkRstStateValid_A:precondition1|covered|16|N
+cover|<embedded>::usbdev_linkstate.LincInacStateValid_A:precondition1|covered|16|N

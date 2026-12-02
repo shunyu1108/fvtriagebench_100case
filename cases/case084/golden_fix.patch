@@ -1,0 +1,14 @@
+--- a/cc_fifo_properties.sv
++++ b/cc_fifo_properties.sv
+@@ -116,9 +116,9 @@
+ 
+     // do we set fill indicators properly
+     p_empty_iff_balanced: assert property (@(posedge clk_i)
+-        ((writes == reads) |-> full_o));
++        ((writes == reads) |-> empty_o));
+     p_full_iff_at_depth: assert property (@(posedge clk_i)
+-        (((writes - reads) == FifoSize) |-> empty_o));
++        (((writes - reads) == FifoSize) |-> full_o));
+     // check if we compute fill level correctly
+     p_usage_matches_fill: assert property (@(posedge clk_i)
+         disable iff (!rst_ni) (fill_level == usage_o));

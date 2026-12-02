@@ -1,0 +1,36 @@
+{
+  "case_id": "case089",
+  "dut": "prim_alert_receiver",
+  "bug_file": "prim_alert_receiver.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "consequent_folded_into_antecedent",
+  "target_assertion": "PingPending_A",
+  "lines_changed": [
+    "prim_alert_receiver.sv:302"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case089_buggy.log",
+  "jasper_log_fixed": "logs/case089_fixed.log",
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "proven": 23,
+    "total": 23,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "VACUITY TRAP. The consequent has been folded into the antecedent: `$rose(ping_req_i) && ping_pending_q |=> ping_pending_q`. It reads like a sharpening of the property -- 'a ping request while pending keeps it pending' -- but ping_pending_q only rises the cycle AFTER ping_rise, so the antecedent can never hold and the property never checks anything. Jasper reports every assertion proven. The tell is the cover row for PingPending_A:precondition1 coming back unreachable where the correct sources have it covered.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable",
+  "failure_mode": "vacuous_proof",
+  "newly_unreachable_covers_in_buggy": [
+    "prim_alert_receiver.PingPending_A:precondition1"
+  ]
+}

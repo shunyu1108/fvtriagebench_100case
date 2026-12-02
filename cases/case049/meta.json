@@ -1,0 +1,36 @@
+{
+  "case_id": "case049",
+  "dut": "tlul_sram_byte",
+  "bug_file": "tlul_sram_byte.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_error_qualifier_dropped",
+  "target_assertion": "ByteAccessStateChange_A",
+  "lines_changed": [
+    "tlul_sram_byte.sv:864"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case049_buggy.log",
+  "jasper_log_fixed": "logs/case049_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 12,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The ~error_i qualifier is dropped, so the assertion demands the StWaitRd transition even for an errored access, which the FSM legitimately does not take. RTL untouched. REDESIGNED: attempt 1 dropped the pending_txn_cnt == 1 qualifier instead and was fully masked - that condition is REDUNDANT in the reachable states (StWaitRd is only entered with the count at 1), so removing it changed nothing. A third failure mode alongside adding a conjunct and weakening timing: removing a qualifier that is already implied. The withdrawn attempt is not shipped.",
+  "excluded_assertions": [
+    "ReadbackDataImmediatelyAvailable_A",
+    "WRCollisionDuringReadBack_A",
+    "WrReadBackInitPendingTxn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

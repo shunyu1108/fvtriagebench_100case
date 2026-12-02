@@ -1,0 +1,13 @@
+--- a/prim_count.sv
++++ b/prim_count.sv
+@@ -105,8 +105,8 @@
+     assign oflow = incr_en && ext_cnt[Width];
+     assign uflow = decr_en && ext_cnt[Width];
+     logic [Width-1:0] cnt_sat;
+-    assign cnt_sat = (uflow) ? {Width{1'b1}} :
+-                     (oflow) ? '0            : ext_cnt[Width-1:0];
++    assign cnt_sat = (uflow) ? '0            :
++                     (oflow) ? {Width{1'b1}} : ext_cnt[Width-1:0];
+ 
+     // Clock gate flops when in saturation, and do not
+     // count if both incr_en and decr_en are asserted.

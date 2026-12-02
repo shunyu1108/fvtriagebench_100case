@@ -1,0 +1,2 @@
+assert|<embedded>::prim_mubi4_sync.gen_flops.gen_no_stable_chks.OutputDelay_A|cex|8|N
+cover|<embedded>::prim_mubi4_sync.gen_flops.gen_no_stable_chks.OutputDelay_A:precondition1|covered|8|N

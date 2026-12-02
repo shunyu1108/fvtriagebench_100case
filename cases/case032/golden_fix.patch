@@ -1,0 +1,11 @@
+--- a/prim_lfsr.sv
++++ b/prim_lfsr.sv
+@@ -570,7 +570,7 @@
+   // output check
+   `ASSERT_KNOWN(OutputKnown_A, state_o)
+   if (!StatePermEn && !NonLinearOut) begin : gen_output_sva
+-    `ASSERT(OutputCheck_A, state_o == StateOutDw'(lfsr_q >> 1))
++    `ASSERT(OutputCheck_A, state_o == StateOutDw'(lfsr_q))
+   end
+   // if no external input changes the lfsr state, a lockup must not occur (by design)
+   //`ASSERT(NoLockups_A, (!entropy_i) && (!seed_en_i) |=> !lockup, clk_i, !rst_ni)

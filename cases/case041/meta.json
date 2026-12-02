@@ -1,0 +1,31 @@
+{
+  "case_id": "case041",
+  "dut": "usbdev_linkstate",
+  "bug_file": "usbdev_linkstate.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "fsm_reaches_unused_encoding",
+  "target_assertion": "LincInacStateValid_A",
+  "lines_changed": [
+    "usbdev_linkstate.sv:326"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3010,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case041_buggy.log",
+  "jasper_log_fixed": "logs/case041_fixed.log",
+  "cex_trace_length_jasper": 6020,
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The link-inactivity FSM assigns the unused 2'b11 encoding instead of InactPend, so link_inac_state_q leaves its legal set. Deepest counterexample in the benchmark: trace 6020 (cex_cycle 3010), because the suspend timeout must actually expire before the illegal assignment is reached.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

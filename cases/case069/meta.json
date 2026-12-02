@@ -1,0 +1,35 @@
+{
+  "case_id": "case069",
+  "dut": "lc_ctrl_fsm",
+  "bug_file": "lc_ctrl_fsm.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_terminal_successor_set_narrowed",
+  "target_assertion": [
+    "SecCmCFITerminal0_A",
+    "SecCmCFITerminal1_A"
+  ],
+  "lines_changed": [
+    "lc_ctrl_fsm.sv:873",
+    "lc_ctrl_fsm.sv:878"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 5,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case069_buggy.log",
+  "jasper_log_fixed": "logs/case069_fixed.log",
+  "cex_trace_length_jasper": 10,
+  "buggy_assert_totals": {
+    "total": 18,
+    "cex": 2
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "One misunderstanding - that a terminal state may not transition at all - applied to both terminal checks, dropping InvalidSt and EscalateSt from each successor set. BOTH fail. A terminal state may still escalate or be faulted into Invalid; only voluntary progress is forbidden. Third same_source case, continuing to balance the multi-assertion signal across DUT and SVA.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

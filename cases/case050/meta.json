@@ -1,0 +1,36 @@
+{
+  "case_id": "case050",
+  "dut": "tlul_sram_byte",
+  "bug_file": "tlul_sram_byte.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "read_response_does_not_advance_fsm",
+  "target_assertion": "ReadCompleteStateChange_A",
+  "lines_changed": [
+    "tlul_sram_byte.sv:326"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case050_buggy.log",
+  "jasper_log_fixed": "logs/case050_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "total": 12,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "On sram_d_ack the FSM stays in StWaitRd instead of advancing to StWriteCmd, so the read half of a read-modify-write never completes. Three readback assertions that cannot hold standalone are excluded from the environment (see excluded_assertions); acceptance is that every remaining assertion proves.",
+  "excluded_assertions": [
+    "ReadbackDataImmediatelyAvailable_A",
+    "WRCollisionDuringReadBack_A",
+    "WrReadBackInitPendingTxn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

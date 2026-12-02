@@ -1,0 +1,37 @@
+{
+  "case_id": "case026",
+  "dut": "prim_diff_decode",
+  "bug_file": "prim_diff_decode.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_consequent_negation_dropped",
+  "target_assertion": [
+    "SigintEventCheck_A",
+    "SigintRiseCheck_A",
+    "SigintFallCheck_A"
+  ],
+  "lines_changed": [
+    "prim_diff_decode.sv:253",
+    "prim_diff_decode.sv:254",
+    "prim_diff_decode.sv:255"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case026_buggy.log",
+  "jasper_log_fixed": "logs/case026_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 6
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The same negation is dropped from all three sigint consequents, turning 'a signal-integrity error suppresses events' into 'a signal-integrity error forces one'. All three fail on both the synchronous and asynchronous instances.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

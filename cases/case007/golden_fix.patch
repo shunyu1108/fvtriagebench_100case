@@ -1,0 +1,11 @@
+--- a/prim_arbiter_tree.sv
++++ b/prim_arbiter_tree.sv
+@@ -180,7 +180,7 @@
+     assign unused_prio_tree = prio_tree[0];
+ 
+     assign idx_o       = idx_tree[0];
+-    assign valid_o     = prio_tree[0];
++    assign valid_o     = req_tree[0];
+ 
+     // the select tree computes a hot one signal that indicates which request is currently selected
+     assign sel_tree[0] = 1'b1;

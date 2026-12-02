@@ -1,0 +1,11 @@
+--- a/keymgr_ctrl.sv
++++ b/keymgr_ctrl.sv
+@@ -873,7 +873,7 @@
+   // All commands are legal, so select disable only if operation is disable
+   `ASSERT(GeneralLegalCommands_A, op_start_i & en_i &
+                                   state_q inside {StCtrlCreatorRootKey, StCtrlOwnerIntKey} &
+-                                  !(op_i inside {OpDisable}) |-> stage_sel_o == Disable)
++                                  (op_i inside {OpDisable}) |-> stage_sel_o == Disable)
+ 
+   `ASSERT(OwnerLegalCommands_A, op_start_i & en_i & state_q inside {StCtrlOwnerKey} &
+                                 (op_i inside {OpAdvance, OpDisable}) |-> stage_sel_o == Disable)

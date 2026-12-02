@@ -1,0 +1,11 @@
+--- a/keymgr_ctrl.sv
++++ b/keymgr_ctrl.sv
+@@ -549,7 +549,7 @@
+         op_req = op_start_i;
+ 
+         // when advancing select creator data, otherwise use random input
+-        stage_sel_o = advance_sel ? Creator : Creator;
++        stage_sel_o = advance_sel ? Creator : Disable;
+         invalid_op = op_start_i & ~(advance_sel | disable_sel);
+ 
+         if (!en_i || inv_state) begin

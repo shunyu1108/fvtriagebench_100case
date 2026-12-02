@@ -1,0 +1,11 @@
+--- a/usbdev_linkstate.sv
++++ b/usbdev_linkstate.sv
+@@ -342,7 +342,7 @@
+     endcase
+   end
+ 
+-  `ASSERT(LincInacStateValid_A, link_inac_state_q inside {Active, InactCnt}, clk_48mhz_i)
++  `ASSERT(LincInacStateValid_A, link_inac_state_q inside {Active, InactCnt, InactPend}, clk_48mhz_i)
+ 
+   always_ff @(posedge clk_48mhz_i or negedge rst_ni) begin : proc_reg_idle_det
+     if (!rst_ni) begin

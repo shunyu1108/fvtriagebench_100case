@@ -1,0 +1,13 @@
+--- a/sha3pad.sv
++++ b/sha3pad.sv
+@@ -614,8 +614,8 @@
+   always_comb begin
+     unique case (sel_mux)
+       MuxFifo:    msg_ready_o = en_msgbuf | (keccak_ready_i & ~hold_msg);
+-      MuxPrefix:  msg_ready_o = 1'b 1;
+-      MuxFuncPad: msg_ready_o = 1'b 1;
++      MuxPrefix:  msg_ready_o = 1'b 0;
++      MuxFuncPad: msg_ready_o = 1'b 0;
+       MuxZeroEnd: msg_ready_o = 1'b 0;
+ 
+       // MuxNone

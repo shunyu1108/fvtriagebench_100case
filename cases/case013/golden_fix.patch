@@ -1,0 +1,11 @@
+--- a/prim_diff_decode.sv
++++ b/prim_diff_decode.sv
+@@ -252,7 +252,7 @@
+   // sigint -> no additional events asserted at output
+   `ASSERT(SigintEventCheck_A, sigint_o |-> !event_o)
+   `ASSERT(SigintRiseCheck_A,  sigint_o |-> !rise_o)
+-  `ASSERT(SigintFallCheck_A,  sigint_o |-> !level_o)
++  `ASSERT(SigintFallCheck_A,  sigint_o |-> !fall_o)
+ 
+   if (AsyncOn) begin : gen_async_assert
+     // assertions for asynchronous case

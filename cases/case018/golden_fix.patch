@@ -1,0 +1,11 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -506,7 +506,7 @@
+           (!sfifo_genbits_wrdy && !sfifo_genbits_rvld)};
+ 
+   // We're only allowed to request more bits if the genbits FIFO has indeed space.
+-  `ASSERT(CsrngCmdStageGenbitsFifoFull_A, state_q == CmdAck |-> sfifo_genbits_wrdy)
++  `ASSERT(CsrngCmdStageGenbitsFifoFull_A, state_q == GenSOP |-> sfifo_genbits_wrdy)
+ 
+   // Pushes to the genbits FIFO outside of the GenCmdChk and CmdAck states or while handling a
+   // command other than Generate are not allowed.

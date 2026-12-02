@@ -1,0 +1,14 @@
+--- a/sha3pad.sv
++++ b/sha3pad.sv
+@@ -753,9 +753,9 @@
+ 
+   // ASSERT output pulse signals: absorbed_o, keccak_run_o
+   `ASSERT(AbsorbedPulse_A,
+-    prim_mubi_pkg::mubi4_test_true_strict(absorbed_o) |->
++    prim_mubi_pkg::mubi4_test_true_strict(absorbed_o) |=>
+       prim_mubi_pkg::mubi4_test_false_strict(absorbed_o))
+-  `ASSERT(KeccakRunPulse_A, keccak_run_o |-> !keccak_run_o)
++  `ASSERT(KeccakRunPulse_A, keccak_run_o |=> !keccak_run_o)
+ 
+   // start_i, done_i, process_i cannot set high at the same time
+   `ASSUME(StartProcessDoneMutex_a,

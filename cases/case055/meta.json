@@ -1,0 +1,31 @@
+{
+  "case_id": "case055",
+  "dut": "usbdev_linkstate",
+  "bug_file": "usbdev_linkstate.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "fsm_reaches_unused_encoding",
+  "target_assertion": "LinkStateValid_A",
+  "lines_changed": [
+    "usbdev_linkstate.sv:151"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 8,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case055_buggy.log",
+  "jasper_log_fixed": "logs/case055_fixed.log",
+  "cex_trace_length_jasper": 16,
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "On power sense the link FSM assigns the unused 3'd7 encoding instead of LinkPowered, so link_state_q leaves its legal set.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

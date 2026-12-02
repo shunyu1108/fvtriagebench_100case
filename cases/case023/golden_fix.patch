@@ -1,0 +1,13 @@
+--- a/prim_esc_receiver.sv
++++ b/prim_esc_receiver.sv
+@@ -69,8 +69,8 @@
+   prim_buf #(
+     .Width(2)
+   ) u_prim_buf_esc (
+-    .in_i({esc_tx_i.esc_p,
+-           esc_tx_i.esc_n}),
++    .in_i({esc_tx_i.esc_n,
++           esc_tx_i.esc_p}),
+     .out_o({esc_n,
+             esc_p})
+   );

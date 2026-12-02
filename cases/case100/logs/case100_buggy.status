@@ -1,0 +1,14 @@
+excluded|prim_sha2.ValidDigestModeFlag_A|excluded|-|-
+excluded|prim_sha2.u_pad.ValidDigestModeFlag_A|excluded|-|-
+assert|<embedded>::prim_sha2.gen_256.WipeHashAssert|proven|0|Hp
+assert|<embedded>::prim_sha2.gen_256.WipeMsgSchArrAssert|proven|0|Hp
+assert|<embedded>::prim_sha2.gen_256.WipeDigestAssert|cex|4|Ht
+assert|<embedded>::prim_sha2.ValidDigestModeFlag_A|unprocessed|0|?
+assert|<embedded>::prim_sha2.u_pad.ValidDigestModeFlag_A|unprocessed|0|?
+cover|<embedded>::prim_sha2.gen_256.WipeHashAssert:precondition1|covered|2|N
+cover|<embedded>::prim_sha2.gen_256.WipeMsgSchArrAssert:precondition1|covered|2|N
+cover|<embedded>::prim_sha2.gen_256.WipeDigestAssert:precondition1|covered|2|N
+cover|<embedded>::prim_sha2.ValidDigestModeFlag_A:precondition1|unprocessed|0|?
+cover|<embedded>::prim_sha2.u_pad.ValidDigestModeFlag_A:precondition1|unprocessed|0|?
+assume|<embedded>::prim_sha2.u_pad.u_env_assume.DigestModeLegal_M|temporary|-|-
+assume|<embedded>::prim_sha2.u_env_assume.DigestModeLegal_M|temporary|-|-

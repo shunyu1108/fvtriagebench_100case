@@ -1,0 +1,29 @@
+{
+  "case_id": "case086",
+  "dut": "prim_alert_receiver",
+  "bug_file": "prim_alert_receiver.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "ack_differential_shorted",
+  "target_assertion": "AckDiffOk_A",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case086_buggy.log",
+  "jasper_log_fixed": "logs/case086_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The acknowledge negative line stops being the complement of the positive one outside init, so the pair carries the same value on both wires and the integrity encoding is lost.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

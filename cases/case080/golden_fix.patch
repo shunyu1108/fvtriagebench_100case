@@ -1,0 +1,11 @@
+--- a/aes_control_fsm.sv
++++ b/aes_control_fsm.sv
+@@ -1186,7 +1186,7 @@
+       CIPH_FWD,
+       CIPH_INV
+       })
+-  `ASSERT(AesControlStateValid, 1'b1 |-> aes_ctrl_cs inside {
++  `ASSERT(AesControlStateValid, !alert_o |-> aes_ctrl_cs inside {
+       CTRL_IDLE,
+       CTRL_LOAD,
+       CTRL_GHASH_READY,

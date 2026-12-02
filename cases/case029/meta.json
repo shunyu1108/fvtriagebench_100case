@@ -1,0 +1,35 @@
+{
+  "case_id": "case029",
+  "dut": "hmac_core",
+  "bug_file": "hmac_core.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_contradicts_spec_opad_message_length",
+  "target_assertion": "OPadMsgLenPerSpec_A",
+  "lines_changed": [
+    "hmac_core.sv:504"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": true,
+  "cex_cycle": 12,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case029_buggy.log",
+  "jasper_log_fixed": "logs/case029_fixed.log",
+  "cex_trace_length_jasper": 24,
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The wrong assertion carries the FIRST round's rule into the second round, claiming the outer-round length is block size plus the original message length. An RTL-only reader would accept it because the SelIPadMsg branch immediately above does exactly that, and the symmetry between the two branches is far more visually salient than the fact that the outer round hashes a fixed-size digest rather than the message.",
+  "spec_evidence": {
+    "doc": "hw/ip/hmac/doc/theory_of_operation.md:110,120",
+    "quote": "The message length used in the SHA-2 module is calculated by the HMAC core by adding the block size to the original message length (to account for the length of `inner_pad_key`, which has been prepended to the message). [...] In the second round, the message length is a fixed 768 bits (512-bit size of outer secret key + 256-bit first round digest size)."
+  },
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

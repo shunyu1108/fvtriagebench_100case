@@ -1,0 +1,11 @@
+--- a/sha3pad.sv
++++ b/sha3pad.sv
+@@ -863,7 +863,7 @@
+ 
+   // At the first clock in StPad01 state, sent_blocksize shall not be set
+   `ASSERT(Pad01NotAttheEndOfBlock_A,
+-    (st == StPad && st_d == StPad01 && end_of_block) |-> !end_of_block,
++    (st == StPad && st_d == StPad01) |-> !end_of_block,
+     clk_i, !rst_ni)
+ 
+   // When data sent to the keccak_round, the address should be in the range

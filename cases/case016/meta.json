@@ -1,0 +1,36 @@
+{
+  "case_id": "case016",
+  "dut": "csrng_cmd_stage",
+  "bug_file": "csrng_cmd_stage.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "error_state_not_sticky",
+  "target_assertion": "CsrngCmdStageErrorStStable_A",
+  "lines_changed": [
+    "csrng_cmd_stage.sv:279"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case016_buggy.log",
+  "jasper_log_fixed": "logs/case016_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "target_cex_instances": [
+    "<embedded>::csrng_cmd_stage.CsrngCmdStageErrorStStable_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 20,
+    "cex": 1,
+    "proven": 19
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "A state_d = Idle assignment is added to the Error branch, so the FSM leaves the terminal error state on the next cycle instead of hanging there. Requires the PrimCountFpv environment switch to be reachable at all - see env/csrng_cmd_stage/env_notes.md.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

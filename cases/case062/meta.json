@@ -1,0 +1,31 @@
+{
+  "case_id": "case062",
+  "dut": "lc_ctrl_fsm",
+  "bug_file": "lc_ctrl_fsm.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "nvm_rma_self_latch_removed",
+  "target_assertion": "NvmRmaStaysOnOnceAsserted_A",
+  "lines_changed": [
+    "lc_ctrl_fsm.sv:245"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 11,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case062_buggy.log",
+  "jasper_log_fixed": "logs/case062_fixed.log",
+  "cex_trace_length_jasper": 22,
+  "buggy_assert_totals": {
+    "total": 18,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "lc_nvm_rma_req no longer feeds back from its own output, so the RMA request stops latching and can drop after being raised. RELOCATED from aes_ghash: feeding a non-onehot value to that module's selector merely exercised prim_onehot_check CORRECTLY (err_o rose as designed), so no assertion broke. The withdrawn attempt is not shipped.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

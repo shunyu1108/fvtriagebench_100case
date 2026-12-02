@@ -1,0 +1,11 @@
+--- a/usbdev_linkstate.sv
++++ b/usbdev_linkstate.sv
+@@ -323,7 +323,7 @@
+           link_inac_state_d  = Active;
+         end else if (us_tick_i) begin
+           if (link_inac_timer_q == SUSPEND_TIMEOUT) begin
+-            link_inac_state_d = link_inac_state_e'(2'b11);
++            link_inac_state_d = InactPend;
+             ev_bus_inactive = 1;
+           end else begin
+             link_inac_timer_d = link_inac_timer_q + 1;

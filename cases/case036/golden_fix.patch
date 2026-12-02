@@ -1,0 +1,11 @@
+--- a/prim_reg_cdc_arb.sv
++++ b/prim_reg_cdc_arb.sv
+@@ -167,7 +167,7 @@
+     end
+ 
+     // dst_update_ack should only be sent if there was a dst_update_req.
+-    `ASSERT(DstAckReqChk_A, dst_update_ack |-> dst_req_i, clk_dst_i, !rst_dst_ni)
++    `ASSERT(DstAckReqChk_A, dst_update_ack |-> dst_update_req, clk_dst_i, !rst_dst_ni)
+ 
+     // if a destination update is received when the system is idle and there is no
+     // software side request, hw update must be selected.

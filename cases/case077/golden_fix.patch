@@ -1,0 +1,11 @@
+--- a/tlul_sram_byte.sv
++++ b/tlul_sram_byte.sv
+@@ -862,7 +862,7 @@
+ 
+     // when byte access detected, go to wait read
+     `ASSERT(ByteAccessStateChange_A, a_ack & wr_txn & ~&tl_i.a_mask & ~error_i |=>
+-      state_q inside {StWriteCmd})
++      state_q inside {StWaitRd})
+     // when in wait for read, a successful response should move to write phase
+     `ASSERT(ReadCompleteStateChange_A,
+         (state_q == StWaitRd) && (sync_fifo_a_size_outputs.pending_txn_cnt == 1) &&

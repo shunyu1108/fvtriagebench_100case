@@ -1,0 +1,11 @@
+--- a/prim_sha2.sv
++++ b/prim_sha2.sv
+@@ -245,7 +245,7 @@
+     always_comb begin : compute_digest_256
+       digest256_d = digest256_q;
+       if (wipe_secret_i) begin
+-        digest256_d = {8{~wipe_v_i}};
++        digest256_d = {8{wipe_v_i}};
+       end else if (hash_start_i) begin
+         for (int i = 0 ; i < 8 ; i++) begin
+             digest256_d[i] = InitHash_256[i];

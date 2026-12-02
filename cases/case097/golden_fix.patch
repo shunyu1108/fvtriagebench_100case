@@ -1,0 +1,11 @@
+--- a/prim_sha2.sv
++++ b/prim_sha2.sv
+@@ -280,7 +280,7 @@
+     `ASSERT(WipeHashAssert,
+       wipe_secret_i |=> (hash256_q == {($bits(hash256_q)/$bits(wipe_v_i)){$past(wipe_v_i)}}))
+     `ASSERT(WipeMsgSchArrAssert,
+-      wipe_secret_i |=> (w256_q == {($bits(w256_q)/$bits(wipe_v_i)){wipe_v_i}}))
++      wipe_secret_i |=> (w256_q == {($bits(w256_q)/$bits(wipe_v_i)){$past(wipe_v_i)}}))
+     `ASSERT(WipeDigestAssert,
+       wipe_secret_i |=> (digest256_q == {($bits(digest256_q)/$bits(wipe_v_i)){$past(wipe_v_i)}}))
+   end

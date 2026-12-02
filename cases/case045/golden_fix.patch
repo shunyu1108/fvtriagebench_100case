@@ -1,0 +1,13 @@
+--- a/sysrst_ctrl_detect.sv
++++ b/sysrst_ctrl_detect.sv
+@@ -229,8 +229,8 @@
+   // Assertions //
+   ////////////////
+ 
+-  `ASSERT(DisabledIdleSt_A, 1'b1 |=> state_q == IdleSt)
+-  `ASSERT(DisabledNoDetection_A, 1'b1 |-> !event_detected_o && !event_detected_pulse_o)
++  `ASSERT(DisabledIdleSt_A, !cfg_enable_i |=> state_q == IdleSt)
++  `ASSERT(DisabledNoDetection_A, !cfg_enable_i |-> !event_detected_o && !event_detected_pulse_o)
+ 
+   if ((EventType == LowLevel) || (EventType == EdgeToLow)) begin : gen_low_level_sva
+     `ASSERT(LowLevelEvent_A, !trigger_i === trigger_active)

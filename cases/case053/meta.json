@@ -1,0 +1,37 @@
+{
+  "case_id": "case053",
+  "dut": "keymgr_ctrl",
+  "bug_file": "keymgr_ctrl.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "illegal_command_selects_live_stage",
+  "target_assertion": "InitLegalCommands_A",
+  "lines_changed": [
+    "keymgr_ctrl.sv:552"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 13,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case053_buggy.log",
+  "jasper_log_fixed": "logs/case053_fixed.log",
+  "cex_trace_length_jasper": 26,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 2
+  },
+  "buggy_collateral_failures": [
+    "StageDisableSel_A"
+  ],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "Both arms of the stage-select ternary now yield Creator, so a non-advance command in StCtrlInit selects a live key stage instead of Disable. StageDisableSel_A fails as genuine collateral from the same root cause. DataEnDis_A and DataEn_A cannot hold standalone and are excluded from the environment (see excluded_assertions).",
+  "excluded_assertions": [
+    "DataEnDis_A",
+    "DataEn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "case004",
+  "dut": "prim_count",
+  "bug_file": "prim_count.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_bit_range_mismatch",
+  "target_assertion": "CntNext_A",
+  "lines_changed": [
+    "prim_count.sv:203"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": "A",
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case004_buggy.log",
+  "jasper_log_fixed": "logs/case004_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_count_tb.u_counter.CntNext_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 1,
+    "proven": 13
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "Compared bit range shrunk by one bit on the right-hand side only: cnt_o (Width bits) is compared against $past(cnt_after_commit_o[Width-2:0]) (Width-1 bits, zero extended), so any count with its MSB set fails.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

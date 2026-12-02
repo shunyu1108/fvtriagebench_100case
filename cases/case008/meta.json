@@ -1,0 +1,36 @@
+{
+  "case_id": "case008",
+  "dut": "prim_count",
+  "bug_file": "prim_count.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "clear_forwards_wrong_value",
+  "target_assertion": "ClrFwd_A",
+  "lines_changed": [
+    "prim_count.sv:119"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case008_buggy.log",
+  "jasper_log_fixed": "logs/case008_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_count_tb.u_counter.g_check_clr_fwd_a.ClrFwd_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 1,
+    "proven": 13
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "On clr_i the counter loads set_val instead of ResetValues[k]. set_val is symmetric across the primary and secondary counters, so the sum invariant survives, err_d stays low and the assertion remains live.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

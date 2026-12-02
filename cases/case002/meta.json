@@ -1,0 +1,58 @@
+{
+  "case_id": "case002",
+  "dut": "prim_fifo_sync",
+  "bug_file": "prim_fifo_sync_cnt.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "depth_calculation_off_by_one",
+  "target_assertion": "depthShallNotExceedParamDepth",
+  "lines_changed": [
+    "prim_fifo_sync_cnt.sv:70"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": "A",
+  "spec_required": false,
+  "cex_cycle": 10,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case002_buggy.log",
+  "jasper_log_fixed": "logs/case002_fixed.log",
+  "cex_trace_length_jasper": 20,
+  "target_cex_instances": [
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.gen_normal_fifo.depthShallNotExceedParamDepth",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.gen_normal_fifo.depthShallNotExceedParamDepth",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.gen_normal_fifo.depthShallNotExceedParamDepth",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.gen_normal_fifo.depthShallNotExceedParamDepth"
+  ],
+  "buggy_assert_totals": {
+    "total": 195,
+    "cex": 52,
+    "proven": 143
+  },
+  "buggy_collateral_failures": [
+    "DepthCheck_A",
+    "Depth_A",
+    "FullIffFullDepth_A",
+    "ReadEmpty_A",
+    "ReadOnly_A",
+    "RvalidElemskBkwd_A",
+    "WreadyNoSpaceBkwd_A",
+    "Wready_A",
+    "WriteOnly_A"
+  ],
+  "newly_unreachable_covers_in_buggy": [
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.i_nopass15_assert_fpv.WriteFull_A:precondition1",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.i_nopass16_assert_fpv.WriteFull_A:precondition1",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.i_nopass7_assert_fpv.WriteFull_A:precondition1",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.i_nopass8_assert_fpv.WriteFull_A:precondition1",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.i_pass15_assert_fpv.WriteFull_A:precondition1",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.i_pass16_assert_fpv.WriteFull_A:precondition1",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.i_pass7_assert_fpv.WriteFull_A:precondition1",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.i_pass8_assert_fpv.WriteFull_A:precondition1"
+  ],
+  "fixed_all_proven": true,
+  "notes": "Off-by-one in the depth output: when full, depth_o reports Depth+1. The depth arithmetic lives in the prim_fifo_sync_cnt submodule that prim_fifo_sync instantiates; prim_fifo_sync.sv itself only wires depth_o through. Large blast radius: depth_o feeds most of the FPV VIP checks.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

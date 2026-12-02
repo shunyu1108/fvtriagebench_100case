@@ -1,0 +1,10 @@
+--- a/lc_ctrl_fsm.sv
++++ b/lc_ctrl_fsm.sv
+@@ -553,7 +553,6 @@
+       EscalateSt: begin
+         // During an escalation it is okay to de-assert token_hash_req without receiving ACK.
+         token_hash_req_chk_o = 1'b0;
+-        fsm_state_d = IdleSt;
+       end
+ 
+       InvalidSt: begin

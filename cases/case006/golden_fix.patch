@@ -1,0 +1,11 @@
+--- a/prim_arbiter_tree.sv
++++ b/prim_arbiter_tree.sv
+@@ -126,7 +126,7 @@
+             assign gnt_o[offset]       = req_i[offset] & sel_tree[Pa] & ready_i;
+             // only update mask if there is a valid request
+             assign prio_mask_d[offset] = (|req_i) ?
+-                                         mask_tree[Pa] | sel_tree[Pa] :
++                                         mask_tree[Pa] | sel_tree[Pa] & ~ready_i :
+                                          prio_mask_q[offset];
+           end else begin : gen_tie_off
+             // forward path

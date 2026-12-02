@@ -1,0 +1,11 @@
+--- a/cc_rr_arb_tree.sv
++++ b/cc_rr_arb_tree.sv
+@@ -232,7 +232,7 @@
+ 
+             assign index_nodes[Idx0] = idx_t'(sel);
+             assign data_nodes[Idx0]  = (sel) ? data_i[l*2+1] : data_i[l*2];
+-            assign gnt_o[l*2]        = gnt_nodes[Idx0] & (AxiVldRdy | req_d[l*2]);
++            assign gnt_o[l*2]        = gnt_nodes[Idx0] & (AxiVldRdy | req_d[l*2])   & ~sel;
+             assign gnt_o[l*2+1]      = gnt_nodes[Idx0] & (AxiVldRdy | req_d[l*2+1]) & sel;
+           end
+           // if only the first index is still in the vector...

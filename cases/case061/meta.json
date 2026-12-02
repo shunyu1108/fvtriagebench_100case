@@ -1,0 +1,35 @@
+{
+  "case_id": "case061",
+  "dut": "lc_ctrl_fsm",
+  "bug_file": "lc_ctrl_fsm.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_stickiness_inverted",
+  "target_assertion": [
+    "EscStaysOnOnceAsserted_A",
+    "ClkBypStaysOnOnceAsserted_A"
+  ],
+  "lines_changed": [
+    "lc_ctrl_fsm.sv:853",
+    "lc_ctrl_fsm.sv:858"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case061_buggy.log",
+  "jasper_log_fixed": "logs/case061_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "buggy_assert_totals": {
+    "total": 18,
+    "cex": 2
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "One misunderstanding - that these signals are pulses rather than latched - applied to both stickiness checks, so each now demands the signal DROP on the next cycle. BOTH fail, deliberately: another counterweight to the finding that multiple failing assertions had become a one-way giveaway for DUT_BUG. Note a |=> to |-> rewrite would NOT have worked here, since x |-> x is a tautology.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

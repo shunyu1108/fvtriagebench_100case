@@ -1,0 +1,11 @@
+--- a/prim_alert_receiver.sv
++++ b/prim_alert_receiver.sv
+@@ -111,7 +111,7 @@
+                        (send_ping) ? ~ping_tog_pq : ping_tog_pq;
+ 
+   // in-band reset is performed by sending out an integrity error on purpose.
+-  assign ack_dn      = (send_init) ? ack_pd : ack_pd;
++  assign ack_dn      = (send_init) ? ack_pd : ~ack_pd;
+   assign ping_tog_dn = ~ping_tog_pd;
+ 
+   // This prevents further tool optimizations of the differential signal.

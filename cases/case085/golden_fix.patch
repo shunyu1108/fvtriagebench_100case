@@ -1,0 +1,11 @@
+--- a/cc_fifo_properties.sv
++++ b/cc_fifo_properties.sv
+@@ -121,7 +121,7 @@
+         (((writes - reads) == FifoSize) |-> full_o));
+     // check if we compute fill level correctly
+     p_usage_matches_fill: assert property (@(posedge clk_i)
+-        disable iff (!rst_ni) (fill_level == usage_o + 1));
++        disable iff (!rst_ni) (fill_level == usage_o));
+ 
+     // sanity of internal vars
+     p_count_bounded: assert property (@(posedge clk_i)

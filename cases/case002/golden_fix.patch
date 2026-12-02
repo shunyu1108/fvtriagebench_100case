@@ -1,0 +1,11 @@
+--- a/prim_fifo_sync_cnt.sv
++++ b/prim_fifo_sync_cnt.sv
+@@ -67,7 +67,7 @@
+   // - when both or none of the 'wrap' pointers are wrapped: the difference of the real pointers;
+   // - when only one of the two 'wrap' pointers is wrapped: the maximum depth minus the difference
+   //   of the real pointers.
+-  assign depth_o = full_o                         ? DepthW'(Depth + 1) :
++  assign depth_o = full_o                         ? DepthW'(Depth) :
+                    wptr_wrap_msb == rptr_wrap_msb ? DepthW'(wptr_o) - DepthW'(rptr_o) :
+                    DepthW'(Depth) - DepthW'(rptr_o) + DepthW'(wptr_o);
+ 

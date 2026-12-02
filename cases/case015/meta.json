@@ -1,0 +1,38 @@
+{
+  "case_id": "case015",
+  "dut": "rom_ctrl_fsm",
+  "bug_file": "rom_ctrl_fsm.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "counter_valid_relation_broken",
+  "target_assertion": "CounterLntImpliesKmacRomVldO_A",
+  "lines_changed": [
+    "rom_ctrl_fsm.sv:306"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 10,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case015_buggy.log",
+  "jasper_log_fixed": "logs/case015_fixed.log",
+  "cex_trace_length_jasper": 20,
+  "target_cex_instances": [
+    "<embedded>::rom_ctrl_fsm.CounterLntImpliesKmacRomVldO_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 2,
+    "proven": 12
+  },
+  "buggy_collateral_failures": [
+    "LastImpliesValid_A"
+  ],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "The kmac_rom_vld set condition is inverted from !counter_lnt to counter_lnt, so the valid flag is raised one word too late and is still low on the cycle the counter reports the last non-top word. LastImpliesValid_A fails as collateral because kmac_rom_last_o is counter_lnt: any break of this relation in ReadingLow necessarily breaks that assertion too.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

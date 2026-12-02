@@ -1,0 +1,34 @@
+{
+  "case_id": "case078",
+  "dut": "tlul_sram_byte",
+  "bug_file": "tlul_sram_byte.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "wrong_reduction_operator",
+  "target_assertion": "ByteAccessStateChange_A",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case078_buggy.log",
+  "jasper_log_fixed": "logs/case078_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 12,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "byte_wr_txn uses ~|tl_i.a_mask instead of ~&tl_i.a_mask, so only an all-zero byte mask counts as a sub-word write. A genuine partial-mask write is not recognised as one and skips the read-modify-write path entirely. ENV CAVEAT: this environment is PARTIAL - its pristine baseline is 8/12.",
+  "excluded_assertions": [
+    "ReadbackDataImmediatelyAvailable_A",
+    "WRCollisionDuringReadBack_A",
+    "WrReadBackInitPendingTxn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

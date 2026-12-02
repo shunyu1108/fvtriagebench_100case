@@ -1,0 +1,11 @@
+--- a/prim_esc_sender.sv
++++ b/prim_esc_sender.sv
+@@ -259,7 +259,7 @@
+       (esc_rx_i.resp_p && !(state_q == CheckEscRespHi)) ||
+       (!esc_rx_i.resp_p && !(state_q == CheckEscRespLo)))
+   // state machine CheckEscRespLo and Hi as they are ideal resp signals
+-  `ASSERT(StateEscRespHiCheck_A, state_q == CheckEscRespLo && esc_tx_o.esc_p && !integ_fail_o |->
++  `ASSERT(StateEscRespHiCheck_A, state_q == CheckEscRespLo && esc_tx_o.esc_p && !integ_fail_o |=>
+       state_q == CheckEscRespHi)
+   `ASSERT(StateEscRespLoCheck_A, state_q == CheckEscRespHi && esc_tx_o.esc_p && !integ_fail_o |=>
+       state_q == CheckEscRespLo)

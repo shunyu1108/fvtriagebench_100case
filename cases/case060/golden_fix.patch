@@ -1,0 +1,12 @@
+--- a/lc_ctrl_fsm.sv
++++ b/lc_ctrl_fsm.sv
+@@ -352,8 +352,7 @@
+                                LcStTestUnlocked5,
+                                LcStTestUnlocked6,
+                                LcStTestUnlocked7,
+-                               LcStRma,
+-                               LcStDev}) begin
++                               LcStRma}) begin
+           if (use_ext_clock_i) begin
+             lc_clk_byp_req = On;
+           end

@@ -1,0 +1,10 @@
+--- a/lc_ctrl_signal_decode.sv
++++ b/lc_ctrl_signal_decode.sv
+@@ -235,6 +235,7 @@
+         // At this point, all life cycle controller broadcast signals are valid and based on the
+         // OTP LC state.
+         lc_init_done    = On;
++        lc_escalate_en  = On;
+         lc_hw_debug_clr = On;
+       end
+       default: begin

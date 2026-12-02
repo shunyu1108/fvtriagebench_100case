@@ -1,0 +1,30 @@
+--- a/prim_alert_receiver.sv
++++ b/prim_alert_receiver.sv
+@@ -246,7 +246,7 @@
+         state_d      = Idle;
+         ack_pd       = 1'b0;
+         ping_ok_o    = 1'b0;
+-        integ_fail_o = ~alert_p;
++        integ_fail_o = 1'b1;
+         alert_o      = 1'b0;
+       end
+     end
+--- a/prim_diff_decode.sv
++++ b/prim_diff_decode.sv
+@@ -214,15 +214,13 @@
+     // Raise a signal integrity error when the differential signals have equal values.  This is
+     // implemented with a `prim_xnor2` instead of behavioral code to prevent the synthesis tool from
+     // optimizing away combinational logic on the complementary differential signals.
+-    logic sigint_raw;
+     prim_xnor2 #(
+       .Width (1)
+     ) u_xnor2_sigint (
+       .in0_i (diff_pi),
+       .in1_i (diff_ni),
+-      .out_o (sigint_raw)
++      .out_o (sigint_o)
+     );
+-    assign sigint_o = sigint_raw & ~diff_pi;
+ 
+     assign level_o = (sigint_o) ? level_q : diff_pi;
+     assign level_d = level_o;

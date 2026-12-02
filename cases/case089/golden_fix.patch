@@ -1,0 +1,11 @@
+--- a/prim_alert_receiver.sv
++++ b/prim_alert_receiver.sv
+@@ -299,7 +299,7 @@
+   // ping response implies it has been requested
+   `ASSERT(PingResponse0_A, ping_ok_o |-> ping_pending_q)
+   // correctly latch ping request
+-  `ASSERT(PingPending_A, ##1 $rose(ping_req_i) && ping_pending_q |=> ping_pending_q)
++  `ASSERT(PingPending_A, ##1 $rose(ping_req_i) |=> ping_pending_q)
+ 
+   if (AsyncOn) begin : gen_async_assert
+     // signal integrity check propagation

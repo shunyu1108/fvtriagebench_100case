@@ -1,0 +1,36 @@
+{
+  "case_id": "case088",
+  "dut": "prim_alert_receiver",
+  "bug_file": "prim_alert_receiver.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "antecedent_scoped_to_unreachable_states",
+  "target_assertion": "PingResponse0_A",
+  "lines_changed": [
+    "prim_alert_receiver.sv:300"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": null,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case088_buggy.log",
+  "jasper_log_fixed": "logs/case088_fixed.log",
+  "cex_trace_length_jasper": null,
+  "buggy_assert_totals": {
+    "proven": 23,
+    "total": 23,
+    "cex": 0
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "VACUITY TRAP -- the third failure mode, and the only one where NOTHING FAILS. The antecedent of PingResponse0_A is scoped to the two pause states, where ping_ok_o is never driven high, so the precondition can never hold. Jasper reports 23/23 assertions proven and the run looks perfect; the property simply never checks anything. The tell is in the cover status: PingResponse0_A:precondition1 comes back 'unreachable' in the buggy run and 'covered' on correct sources. Baseline covers for this environment are all reachable, so this one is newly unreachable rather than inherent -- other environments do carry inherent unreachable covers, which is why the test is a diff against baseline and not an absolute count. Replaces a counterexample version; the withdrawn version is not shipped.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable",
+  "failure_mode": "vacuous_proof",
+  "newly_unreachable_covers_in_buggy": [
+    "prim_alert_receiver.PingResponse0_A:precondition1"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "case068",
+  "dut": "lc_ctrl_fsm",
+  "bug_file": "lc_ctrl_fsm.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "terminal_escalate_state_escapable",
+  "target_assertion": "SecCmCFITerminal2_A",
+  "lines_changed": [
+    "lc_ctrl_fsm.sv:556"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case068_buggy.log",
+  "jasper_log_fixed": "logs/case068_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "total": 18,
+    "cex": 2
+  },
+  "buggy_collateral_failures": [
+    "SecCmCFILinear_A"
+  ],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "EscalateSt gains a transition back to IdleSt, so the terminal escalation state can be escaped - a security bypass of the life-cycle lockdown. SecCmCFILinear_A fails as collateral, since the FSM is no longer linear.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

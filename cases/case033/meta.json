@@ -1,0 +1,31 @@
+{
+  "case_id": "case033",
+  "dut": "prim_mubi4_sync",
+  "bug_file": "prim_mubi4_sync.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "mubi_encoding_corrupted_on_sync_path",
+  "target_assertion": "OutputDelay_A",
+  "lines_changed": [
+    "prim_mubi4_sync.sv:124"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case033_buggy.log",
+  "jasper_log_fixed": "logs/case033_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "buggy_assert_totals": {
+    "total": 1,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "One bit of the mubi value is flipped where the synchroniser output is forwarded, so the sync path emits a corrupted encoding. REDESIGNED - attempt 1 edited the gen_no_flops branch, which is dead: AsyncOn defaults to 1, so the live branch is gen_flops.gen_no_stable_chks. The withdrawn attempt is not shipped.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

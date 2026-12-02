@@ -1,0 +1,36 @@
+{
+  "case_id": "case019",
+  "dut": "rom_ctrl_fsm",
+  "bug_file": "rom_ctrl_fsm.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_temporal_operator",
+  "target_assertion": "LastImpliesValid_A",
+  "lines_changed": [
+    "rom_ctrl_fsm.sv:324"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 11,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case019_buggy.log",
+  "jasper_log_fixed": "logs/case019_fixed.log",
+  "cex_trace_length_jasper": 22,
+  "target_cex_instances": [
+    "<embedded>::rom_ctrl_fsm.LastImpliesValid_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 14,
+    "cex": 1,
+    "proven": 13
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "|-> changed to |=>, so the assertion demands the KMAC valid flag one cycle after the last-word flag; the valid flag legitimately drops once the handshake completes. De facto mate of case014 (same assertion, opposite ground truth), though the brief did not label it as a pair.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

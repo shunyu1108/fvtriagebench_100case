@@ -1,0 +1,29 @@
+{
+  "case_id": "case076",
+  "dut": "edn_ack_sm",
+  "bug_file": "edn_ack_sm.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "wrong_next_state",
+  "target_assertion": "FpvSecCmErrorStEscalate_A",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 6,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case076_buggy.log",
+  "jasper_log_fixed": "logs/case076_fixed.log",
+  "cex_trace_length_jasper": 12,
+  "buggy_assert_totals": {
+    "total": 2,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The AckPls state advances to Error instead of Idle after issuing its acknowledge, so the FSM lands in the terminal error state on a completely normal acknowledge - with no escalation raised. The property says the error state is only ever entered under escalation, which is exactly the contract this breaks.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

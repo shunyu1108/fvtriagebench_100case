@@ -1,0 +1,11 @@
+--- a/prim_count.sv
++++ b/prim_count.sv
+@@ -116,7 +116,7 @@
+                     (decr_en && !(cnt_q[k] == '0)));
+ 
+     // Counter muxes
+-    assign cnt_d[k] = (clr_i)  ? set_val        :
++    assign cnt_d[k] = (clr_i)  ? ResetValues[k] :
+                       (set_i)  ? set_val        :
+                       (cnt_en) ? cnt_sat        : cnt_q[k];
+ 

@@ -1,0 +1,13 @@
+--- a/aes_control_fsm.sv
++++ b/aes_control_fsm.sv
+@@ -1191,7 +1191,9 @@
+       CTRL_LOAD,
+       CTRL_GHASH_READY,
+       CTRL_PRNG_RESEED,
+-      CTRL_FINISH
++      CTRL_FINISH,
++      CTRL_CLEAR_I,
++      CTRL_CLEAR_CO
+       })
+ 
+   // Check parameters

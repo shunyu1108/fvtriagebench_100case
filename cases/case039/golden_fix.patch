@@ -1,0 +1,11 @@
+--- a/sysrst_ctrl_detect.sv
++++ b/sysrst_ctrl_detect.sv
+@@ -254,7 +254,7 @@
+       state_q == DebounceSt)
+ 
+   `ASSERT(EnterDetectSt_A,
+-      state_q == DebounceSt && cnt_q >= cfg_debounce_timer_i - 1 && trigger_active && cfg_enable_i
++      state_q == DebounceSt && cnt_q >= cfg_debounce_timer_i && trigger_active && cfg_enable_i
+       |=>
+       state_q == DetectSt)
+ 

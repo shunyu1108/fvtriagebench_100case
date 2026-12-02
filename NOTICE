@@ -1,0 +1,97 @@
+FVTriageBench — a formal-verification debug benchmark built from OpenTitan
+and pulp-platform
+=========================================================================
+
+DERIVED WORK
+------------
+This benchmark derives from TWO upstream projects, under DIFFERENT licences.
+They are kept in separate directories and are declared separately below.
+
+  common/rtl_dut/, common/rtl/, common/fpv/   OpenTitan                   Apache-2.0
+  common/rtl_pulp/, common/rtl_pulp_inc/      pulp-platform common_cells  Solderpad-0.51
+                                              and pulp-platform axi
+
+`task/*/rtl/` and `cases/*/{buggy,fixed,orig}/` hold copies from whichever of the
+two the case is built from; `cases/<id>/meta.json` records which, in
+`source_repo`.
+
+(1) OpenTitan — Apache License, Version 2.0
+-------------------------------------------
+The SystemVerilog under `common/rtl/`, `common/rtl_dut/`, `common/fpv/`,
+`task/*/rtl/` and `cases/*/{buggy,fixed,orig}/`, and the IP documentation under
+`common/doc/`, are derived from the OpenTitan project and are licensed under the
+Apache License, Version 2.0 — see LICENSE.
+Every derived file retains its original lowRISC copyright and SPDX header.
+
+    OpenTitan: https://github.com/lowRISC/opentitan
+    Copyright lowRISC contributors (OpenTitan project).
+
+The documentation under `common/doc/` is an UNMODIFIED copy, carried so that the
+cases whose answer turns on a normative statement can be settled from the package
+alone. `cases/*/buggy/` and `task/*/rtl/` are MODIFIED copies: each carries one
+deliberately injected defect, described in `cases/<id>/meta.json`. They are
+teaching material and must never be mistaken for OpenTitan sources. The
+unmodified originals are kept alongside them in `cases/<id>/orig/` so any
+modification can be diffed against upstream.
+
+(2) pulp-platform — Solderpad Hardware License, Version 0.51
+------------------------------------------------------------
+The SystemVerilog under `common/rtl_pulp/` and `common/rtl_pulp_inc/`, and the
+copies of it under `task/*/rtl/` and `cases/*/{buggy,fixed,orig}/` for the cases
+whose `source_repo` is `pulp-platform/common_cells`, are derived from the
+pulp-platform project and are licensed under the Solderpad Hardware License,
+Version 0.51 — see LICENSE.solderpad-0.51. Solderpad 0.51 is based closely on
+Apache 2.0 but is a DIFFERENT licence; it is not covered by LICENSE.
+Every derived file retains its original ETH Zurich / University of Bologna
+copyright and SPDX header.
+
+    common_cells: https://github.com/pulp-platform/common_cells
+    pinned at commit db42769334b4589b4b3fc671b34513bdb98be565
+    Copyright ETH Zurich and University of Bologna.
+
+    axi: https://github.com/pulp-platform/axi
+    release v0.39.11 (commit 42ca270ebd8bbbc1c64ddc0ca712e722eb9e3f06)
+    Copyright ETH Zurich and University of Bologna.
+
+The 67 files taken from axi (`common/rtl_pulp/axi_*.sv` and
+`common/rtl_pulp_inc/axi/`) are unmodified support RTL; no case is built from them.
+
+The files `common/rtl_pulp/*_properties.sv` are MODIFIED: upstream writes those
+properties unlabelled, so each has been given a label and nothing else — the
+property expressions are byte-identical to upstream. The change is described in
+a header comment in each file.
+
+AUTHOR ATTRIBUTION
+------------------
+Copyright notices, SPDX identifiers, licence texts and the author and attribution
+comments of every upstream file are kept exactly as upstream wrote them.
+
+UPSTREAM VERSIONS
+-----------------
+    pulp-platform/common_cells  db42769334b4589b4b3fc671b34513bdb98be565
+    pulp-platform/axi           v0.39.11 (42ca270ebd8bbbc1c64ddc0ca712e722eb9e3f06)
+    lowRISC/opentitan           master-branch archive, no git metadata; the
+                                exact commit is not recoverable (snapshot taken
+                                2026-08-03).  Recorded as null in meta.json.
+
+ORIGINAL TO THIS BENCHMARK
+--------------------------
+Everything else is original work: the Jasper environments under `env/`, the
+drivers and scripts under `common/` (`run_*.sh`, `*.tcl`, `audit*.py`, `make_*.py`,
+`verify_*.sh`, `package_percase.sh`, `check_tree.py`, `score.py`, `leakcheck.py`), the metadata in
+`cases/*/meta.json`, the recorded status dumps in `cases/*/logs/`, the task
+statements in `task/*/README.md`, and the README files and this NOTICE.
+`common/rtl/fvtriage_bench_preinclude_assert.sv`, `common/fpv/tb/prim_diff_decode_tb.sv`
+and the `env/*/*_env_assume.sv` files are also original.
+
+WHAT YOU NEED TO RUN IT
+-----------------------
+Cadence JasperGold (developed against 2024.03p002) and a license for it. No
+JasperGold binaries, license material or raw tool logs are included or redistributed
+here; the recorded evidence is limited to the per-assertion status dumps written by
+this benchmark's own TCL (`cases/*/logs/*.status`).
+
+LICENCE OF THE ORIGINAL WORK
+----------------------------
+The original work listed above is Copyright 2026 The FVTriageBench Authors and is
+licensed under the Apache License, Version 2.0 -- see LICENSE.

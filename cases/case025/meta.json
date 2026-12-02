@@ -1,0 +1,37 @@
+{
+  "case_id": "case025",
+  "dut": "prim_arbiter_fixed",
+  "bug_file": "prim_arbiter_fixed.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_grant_assumed_registered",
+  "target_assertion": [
+    "GntImpliesReady_A",
+    "GntImpliesValid_A",
+    "ReqImpliesValid_A"
+  ],
+  "lines_changed": [
+    "prim_arbiter_fixed.sv:151",
+    "prim_arbiter_fixed.sv:153",
+    "prim_arbiter_fixed.sv:157"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case025_buggy.log",
+  "jasper_log_fixed": "logs/case025_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 10,
+    "cex": 3
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "One misunderstanding replicated three times: the author believed the grant/valid outputs are registered, so every |-> became |=>. The arbiter is purely combinational, so all three fail. Fixing any one alone leaves the other two failing.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

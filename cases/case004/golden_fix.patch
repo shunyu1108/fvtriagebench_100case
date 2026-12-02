@@ -1,0 +1,11 @@
+--- a/prim_count.sv
++++ b/prim_count.sv
+@@ -200,7 +200,7 @@
+   `ASSERT(CntNext_A,
+       rst_ni
+       |=>
+-      $past(!commit_i) || (cnt_o == $past(cnt_after_commit_o[Width-2:0])),
++      $past(!commit_i) || (cnt_o == $past(cnt_after_commit_o)),
+       clk_i, err_d || fpv_err_present || !rst_ni)
+ 
+   // Clear

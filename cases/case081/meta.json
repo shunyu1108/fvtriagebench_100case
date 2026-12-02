@@ -1,0 +1,28 @@
+{
+  "case_id": "case081",
+  "dut": "cc_rr_arb_tree",
+  "bug_file": "cc_rr_arb_tree.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "grant_select_qualifier_dropped",
+  "target_assertion": "hot_one",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case081_buggy.log",
+  "jasper_log_fixed": "logs/case081_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 7,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The even grant output drops its ~sel qualifier, so both children of a tree node can be granted in the same cycle. The arbiter is required to raise at most one grant.",
+  "source_repo": "pulp-platform/common_cells",
+  "source_commit": "db42769334b4589b4b3fc671b34513bdb98be565"
+}

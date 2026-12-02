@@ -1,0 +1,35 @@
+{
+  "case_id": "case045",
+  "dut": "sysrst_ctrl_detect",
+  "bug_file": "sysrst_ctrl_detect.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_disable_qualifier_dropped",
+  "target_assertion": [
+    "DisabledIdleSt_A",
+    "DisabledNoDetection_A"
+  ],
+  "lines_changed": [
+    "sysrst_ctrl_detect.sv:232",
+    "sysrst_ctrl_detect.sv:233"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case045_buggy.log",
+  "jasper_log_fixed": "logs/case045_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 16,
+    "cex": 2
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "One misunderstanding - that the !cfg_enable_i guard is redundant - applied to both disabled-mode checks, so each now demands its property unconditionally. BOTH fail, which is the point: this is a deliberate counterweight to the finding that multiple failing assertions had become a one-way giveaway for DUT_BUG. REDESIGNED: attempt 1 shifted the two timings instead, but one of those shifts WEAKENED its property and could never CEX, so only one assertion failed. The withdrawn attempt is not shipped.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

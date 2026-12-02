@@ -1,0 +1,11 @@
+--- a/prim_reg_cdc_arb.sv
++++ b/prim_reg_cdc_arb.sv
+@@ -160,7 +160,7 @@
+       end else if (dst_req && dst_lat_d) begin
+         id_q <= SelSwReq;
+       end else if (!dst_req && dst_lat_d) begin
+-        id_q <= SelSwReq;
++        id_q <= SelHwReq;
+       end else if (dst_lat_q) begin
+         id_q <= SelHwReq;
+       end

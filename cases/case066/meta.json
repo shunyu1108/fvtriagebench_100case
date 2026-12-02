@@ -1,0 +1,37 @@
+{
+  "case_id": "case066",
+  "dut": "keymgr_ctrl",
+  "bug_file": "keymgr_ctrl.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "disable_command_selects_live_stage",
+  "target_assertion": "GeneralLegalCommands_A",
+  "lines_changed": [
+    "keymgr_ctrl.sv:572"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 18,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case066_buggy.log",
+  "jasper_log_fixed": "logs/case066_fixed.log",
+  "cex_trace_length_jasper": 36,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 2
+  },
+  "buggy_collateral_failures": [
+    "StageDisableSel_A"
+  ],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "A disable command selects OwnerInt instead of Disable, so the very operation meant to shut the key manager down instead selects a live key stage. StageDisableSel_A fails as genuine collateral.",
+  "excluded_assertions": [
+    "DataEnDis_A",
+    "DataEn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

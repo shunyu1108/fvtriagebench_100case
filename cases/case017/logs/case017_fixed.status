@@ -1,0 +1,8 @@
+assert|<embedded>::hmac_core.ValidSelRdata_A|proven|0|N
+assert|<embedded>::hmac_core.ValidDigestSize_A|proven|0|N
+cover|<embedded>::hmac_core.ValidSelRdata_A:precondition1|covered|2|N
+cover|<embedded>::hmac_core.ValidDigestSize_A:precondition1|covered|24|Ht
+cover|<embedded>::hmac_core.u_env_assume.DigestSizeLegalAtStart_M:precondition1|covered|2|N
+cover|<embedded>::hmac_core.u_env_assume.CfgHeldDuringOperation_M:precondition1|covered|2|N
+assume|<embedded>::hmac_core.u_env_assume.DigestSizeLegalAtStart_M|temporary|-|-
+assume|<embedded>::hmac_core.u_env_assume.CfgHeldDuringOperation_M|temporary|-|-

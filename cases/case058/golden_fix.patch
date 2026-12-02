@@ -1,0 +1,11 @@
+--- a/lc_ctrl_signal_decode.sv
++++ b/lc_ctrl_signal_decode.sv
+@@ -66,7 +66,7 @@
+     // Life cycle control signal defaults
+     lc_init_done             = Off;
+     lc_raw_test_rma          = Off;
+-    lc_dft_en                = On;
++    lc_dft_en                = Off;
+     lc_nvm_debug_en          = Off;
+     lc_hw_debug_clr          = Off;
+     lc_hw_debug_en           = Off;

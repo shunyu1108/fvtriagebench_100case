@@ -1,0 +1,10 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -543,6 +543,6 @@
+   // state is entered it will not exit it unless a reset signal is received.
+   `ASSERT(CsrngCmdStageErrorStStable_A, state_q == Error |=> $stable(state_q))
+   // If in error state, the error output must be high.
+-  `ASSERT(CsrngCmdStageErrorOutput_A,   state_d == Error |-> cmd_stage_sm_err_o)
++  `ASSERT(CsrngCmdStageErrorOutput_A,   state_q == Error |-> cmd_stage_sm_err_o)
+ 
+ endmodule

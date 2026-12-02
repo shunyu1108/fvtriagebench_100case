@@ -1,0 +1,44 @@
+{
+  "case_id": "case092",
+  "dut": "sha3pad",
+  "bug_file": "sha3pad.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "ready_granted_in_two_non_message_phases",
+  "target_assertion": "MsgReadyCondition_A",
+  "lines_changed": [
+    "sha3pad.sv:617",
+    "sha3pad.sv:618"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case092_buggy.log",
+  "jasper_log_fixed": "logs/case092_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "proven": 18,
+    "total": 20,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "MULTI-POINT, one root cause in two places. The message-ready mux grants msg_ready_o in BOTH the prefix phase and the function-pad phase, neither of which accepts message beats. Each grant on its own violates MsgReadyCondition_A, so repairing one branch leaves the other failing -- see logs/case092_halffix0.status and logs/case092_halffix1.status. The single mistake is treating every non-FIFO mux phase as if it could sink a beat.",
+  "source_repo": "lowRISC/opentitan",
+  "excluded_assertions": [
+    "CompleteBlockWhenProcess_A"
+  ],
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable",
+  "halffix_still_fails": true,
+  "halffix_cex_assertions": [
+    "MsgReadyCondition_A"
+  ],
+  "jasper_log_halffix": [
+    "logs/case092_halffix0.log",
+    "logs/case092_halffix1.log"
+  ]
+}

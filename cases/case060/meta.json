@@ -1,0 +1,29 @@
+{
+  "case_id": "case060",
+  "dut": "lc_ctrl_fsm",
+  "bug_file": "lc_ctrl_fsm.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "clk_bypass_allowed_in_prod",
+  "target_assertion": "NoClkBypInProdStates_A",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case060_buggy.log",
+  "jasper_log_fixed": "logs/case060_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "buggy_assert_totals": {
+    "total": 18,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "LcStDev is added to the set of life-cycle states that may steer the clock mux to the external clock, so a production-class state can request the clock bypass. The property exists precisely to keep the external clock out of Prod, ProdEnd and Dev.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

@@ -1,0 +1,11 @@
+--- a/lc_ctrl_signal_decode.sv
++++ b/lc_ctrl_signal_decode.sv
+@@ -379,7 +379,7 @@
+                                       RndCnstLcKeymgrDivProduction}))
+ 
+   `ASSERT(SignalsAreOffWhenNotEnabled_A,
+-      lc_state_valid_i
++      !lc_state_valid_i
+       |=>
+       lc_tx_test_false_strict(lc_raw_test_rma_o) &&
+       lc_tx_test_false_strict(lc_dft_en_o) &&

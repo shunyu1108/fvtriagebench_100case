@@ -1,0 +1,31 @@
+{
+  "case_id": "case059",
+  "dut": "lc_ctrl_signal_decode",
+  "bug_file": "lc_ctrl_signal_decode.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_enable_qualifier_inverted",
+  "target_assertion": "SignalsAreOffWhenNotEnabled_A",
+  "lines_changed": [
+    "lc_ctrl_signal_decode.sv:382"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case059_buggy.log",
+  "jasper_log_fixed": "logs/case059_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 3,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The antecedent is inverted from !lc_state_valid_i to lc_state_valid_i, so the assertion demands every life-cycle output be off exactly when the state IS valid - the opposite situation. MISDIRECTING mutation. Confusion mate of case058: same assertion, same cex_cycle (2), same single-assertion blast radius - separable only by reading which side is wrong.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

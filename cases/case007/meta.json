@@ -1,0 +1,38 @@
+{
+  "case_id": "case007",
+  "dut": "prim_arbiter_tree",
+  "bug_file": "prim_arbiter_tree.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "valid_o_wrong_source",
+  "target_assertion": "ReqImpliesValid_A",
+  "lines_changed": [
+    "prim_arbiter_tree.sv:183"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case007_buggy.log",
+  "jasper_log_fixed": "logs/case007_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "target_cex_instances": [
+    "<embedded>::prim_arbiter_tree_tb.i_prim_arbiter_tree.ReqImpliesValid_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 21,
+    "cex": 2,
+    "proven": 19
+  },
+  "buggy_collateral_failures": [
+    "GntImpliesValid_A"
+  ],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "valid_o is driven from the masked request tree (prio_tree[0]) instead of the full request tree (req_tree[0]), so requests that are outside the current priority mask no longer raise valid_o. The brief asked to 'drop one AND term from valid_o'; valid_o is a pure OR reduction with no AND term, so the equivalent single-identifier swap was used.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

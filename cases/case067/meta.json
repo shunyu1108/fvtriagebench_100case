@@ -1,0 +1,35 @@
+{
+  "case_id": "case067",
+  "dut": "keymgr_ctrl",
+  "bug_file": "keymgr_ctrl.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_command_qualifier_negated",
+  "target_assertion": "GeneralLegalCommands_A",
+  "lines_changed": [
+    "keymgr_ctrl.sv:874"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 18,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case067_buggy.log",
+  "jasper_log_fixed": "logs/case067_fixed.log",
+  "cex_trace_length_jasper": 36,
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The op qualifier is negated to !(op_i inside {OpDisable}), so the assertion demands Disable be selected for every command EXCEPT disable - the opposite rule. MISDIRECTING. Confusion mate of case066: same assertion, same cex_cycle (14); separable only by which side is wrong, since the DUT twin adds just one extra failure.",
+  "excluded_assertions": [
+    "DataEnDis_A",
+    "DataEn_A"
+  ],
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

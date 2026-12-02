@@ -1,0 +1,7 @@
+# run-time output of the drivers and verification scripts
+/logs/
+/work/
+/dist/
+# python bytecode
+__pycache__/
+*.pyc

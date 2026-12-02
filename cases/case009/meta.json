@@ -1,0 +1,52 @@
+{
+  "case_id": "case009",
+  "dut": "prim_packer",
+  "bug_file": "prim_packer.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "accumulator_width_truncation",
+  "target_assertion": "ExcessiveDataStored_A",
+  "lines_changed": [
+    "prim_packer.sv:202"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case009_buggy.log",
+  "jasper_log_fixed": "logs/case009_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "target_cex_instances": [
+    "<embedded>::prim_packer_tb.gen_prim_packer[10].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[11].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[12].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[13].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[14].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[15].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[16].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[1].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[2].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[3].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[4].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[5].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[6].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[7].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[8].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.gen_prim_packer[9].i_prim_packer.ExcessiveDataStored_A",
+    "<embedded>::prim_packer_tb.i_prim_packer_max.ExcessiveDataStored_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 102,
+    "cex": 17,
+    "proven": 85
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "The storage width localparam is InW+OutW-1 instead of InW+OutW, so the top bit of the accumulated data is dropped.",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

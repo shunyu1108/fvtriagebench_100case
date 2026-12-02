@@ -1,0 +1,31 @@
+{
+  "case_id": "case037",
+  "dut": "prim_esc_sender",
+  "bug_file": "prim_esc_sender.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_state_transition_timed_early",
+  "target_assertion": "StateEscRespHiCheck_A",
+  "lines_changed": [
+    "prim_esc_sender.sv:262"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case037_buggy.log",
+  "jasper_log_fixed": "logs/case037_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "total": 60,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "|=> changed to |->, so the assertion demands the next escalation-response state in the same cycle as the current one. The state register is clocked, so it fails immediately.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

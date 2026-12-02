@@ -1,0 +1,29 @@
+{
+  "case_id": "case080",
+  "dut": "aes_control_fsm",
+  "bug_file": "aes_control_fsm.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "missing_guard",
+  "target_assertion": "AesControlStateValid",
+  "lines_changed": 1,
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case080_buggy.log",
+  "jasper_log_fixed": "logs/case080_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 4,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The !alert_o guard is replaced by a constant true, so the legal-state check is applied unconditionally - including while the FSM sits in CTRL_ERROR with the alert raised. CTRL_ERROR is deliberately outside the legal set, which is exactly why the guard exists. STRENGTHENING.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

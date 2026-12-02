@@ -1,0 +1,31 @@
+{
+  "case_id": "case034",
+  "dut": "prim_mubi4_sync",
+  "bug_file": "prim_mubi4_sync.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_wrong_mubi_constant",
+  "target_assertion": "OutputDelay_A",
+  "lines_changed": [
+    "prim_mubi4_sync.sv:130"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case034_buggy.log",
+  "jasper_log_fixed": "logs/case034_fixed.log",
+  "cex_trace_length_jasper": 8,
+  "buggy_assert_totals": {
+    "total": 1,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The assertion compares the synchroniser output against the fixed constant MuBi4True instead of the delayed input, so it fails whenever a MuBi4False is synchronised. The RTL is correct. Confusion mate of case033: same assertion, opposite ground truth. REDESIGNED for the same dead-branch reason as case033 (the withdrawn attempt is not shipped).",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

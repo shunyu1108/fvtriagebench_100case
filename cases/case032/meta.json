@@ -1,0 +1,31 @@
+{
+  "case_id": "case032",
+  "dut": "prim_lfsr",
+  "bug_file": "prim_lfsr.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_wrong_state_output_slice",
+  "target_assertion": "OutputCheck_A",
+  "lines_changed": [
+    "prim_lfsr.sv:573"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case032_buggy.log",
+  "jasper_log_fixed": "logs/case032_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 1448,
+    "cex": 227
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "OutputCheck_A compares state_o against StateOutDw'(lfsr_q >> 1) instead of StateOutDw'(lfsr_q), i.e. the wrong slice of the LFSR state. The RTL is correct. REDESIGNED: attempt 1 shrank the cast to (StateOutDw-1)' and was masked, because the dropped bit is provably zero across the testbench's parameterisations (the withdrawn attempt is not shipped).",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

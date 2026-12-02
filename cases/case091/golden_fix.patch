@@ -1,0 +1,11 @@
+--- a/sha3pad.sv
++++ b/sha3pad.sv
+@@ -291,7 +291,7 @@
+   prim_mubi_pkg::mubi4_t absorbed_d;
+   always_ff @(posedge clk_i or negedge rst_ni) begin
+     if (!rst_ni) absorbed_o <= prim_mubi_pkg::MuBi4False;
+-    else         absorbed_o <= (prim_mubi_pkg::mubi4_test_true_strict(absorbed_o)) ? absorbed_o : absorbed_d;
++    else         absorbed_o <= absorbed_d;
+   end
+ 
+   always_comb begin

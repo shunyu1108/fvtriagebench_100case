@@ -1,0 +1,31 @@
+{
+  "case_id": "case036",
+  "dut": "prim_reg_cdc_arb",
+  "bug_file": "prim_reg_cdc_arb.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_wrong_side_qualifier",
+  "target_assertion": "DstAckReqChk_A",
+  "lines_changed": [
+    "prim_reg_cdc_arb.sv:170"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 4,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case036_buggy.log",
+  "jasper_log_fixed": "logs/case036_fixed.log",
+  "cex_trace_length_jasper": 9,
+  "buggy_assert_totals": {
+    "total": 8,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The consequent is replaced with the WRONG side's request: the assertion now demands the source-side dst_req_i whenever a destination update is acked, instead of the destination-side dst_update_req. Per the review correction this is a wrong qualifier, not an extra one - adding a conjunct would only weaken the property and could never CEX.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

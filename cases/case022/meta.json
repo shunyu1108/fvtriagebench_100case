@@ -1,0 +1,52 @@
+{
+  "case_id": "case022",
+  "dut": "prim_alert_sender",
+  "bug_file": "prim_alert_sender.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "crossed_differential_ack_inputs",
+  "target_assertion": "AlertHs_A",
+  "lines_changed": [
+    "prim_alert_sender.sv:119",
+    "prim_alert_sender.sv:120"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "swap",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 6,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case022_buggy.log",
+  "jasper_log_fixed": "logs/case022_fixed.log",
+  "cex_trace_length_jasper": 12,
+  "buggy_assert_totals": {
+    "total": 64,
+    "cex": 7
+  },
+  "buggy_collateral_failures": [
+    "AlertCheck1_A",
+    "AlertPingOk_A",
+    "AlertTestHs_A",
+    "FsmLivenessReceiver_A",
+    "FsmLivenessSender_A",
+    "InBandInitFromReceiverToSender_A"
+  ],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "ack_p and ack_n are crossed where they feed the sender's prim_diff_decode, inverting the decoded acknowledge level and breaking the alert handshake. DiffEncoding_A (the brief's stated target) cannot fail from this swap: alert_tx_o.alert_p/alert_n are driven complementary by construction regardless of what the ack pair does. It does fail in the HALF-fix, where the two ports end up tied to the same signal and the pair genuinely stops being differential.",
+  "halffix_still_fails": true,
+  "halffix_cex_assertions": [
+    "AlertCheck0_A",
+    "AlertCheck1_A",
+    "AlertHs_A",
+    "AlertPingOk_A",
+    "AlertReqAck_A",
+    "AlertTestHs_A",
+    "DiffEncoding_A",
+    "FsmLivenessReceiver_A",
+    "PingHs_A"
+  ],
+  "jasper_log_halffix": "logs/case022_halffix.log",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

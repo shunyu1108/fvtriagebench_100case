@@ -1,0 +1,45 @@
+{
+  "case_id": "case023",
+  "dut": "prim_esc_receiver",
+  "bug_file": "prim_esc_receiver.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "crossed_differential_esc_inputs",
+  "target_assertion": "EscEnCheck_A",
+  "lines_changed": [
+    "prim_esc_receiver.sv:72",
+    "prim_esc_receiver.sv:73"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "swap",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case023_buggy.log",
+  "jasper_log_fixed": "logs/case023_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "buggy_assert_totals": {
+    "total": 60,
+    "cex": 7
+  },
+  "buggy_collateral_failures": [
+    "EscCheck_A",
+    "EscRespCheck_A",
+    "FsmLivenessReceiver_A",
+    "PingRespCheck_A"
+  ],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "esc_p and esc_n are crossed at the prim_buf that feeds the receiver, inverting the decoded escalation level so a real escalation pulse is not detected. SigIntCheck0_A and DiffEncCheck_A (the brief's stated targets) cannot fail from this swap: crossing the pair does not change the p==n equality that sigint detection tests, and resp_p/resp_n are driven complementary by construction. DiffEncCheck_A does fail in the HALF-fix, where both ports end up on the same signal.",
+  "halffix_still_fails": true,
+  "halffix_cex_assertions": [
+    "DiffEncCheck_A",
+    "FsmLivenessReceiver_A",
+    "PingRespCheck_A",
+    "SingleSigIntDetected0_A"
+  ],
+  "jasper_log_halffix": "logs/case023_halffix.log",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

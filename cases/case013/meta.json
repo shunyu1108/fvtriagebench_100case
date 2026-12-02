@@ -1,0 +1,37 @@
+{
+  "case_id": "case013",
+  "dut": "prim_diff_decode",
+  "bug_file": "prim_diff_decode.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_wrong_signal_referenced",
+  "target_assertion": "SigintFallCheck_A",
+  "lines_changed": [
+    "prim_diff_decode.sv:255"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case013_buggy.log",
+  "jasper_log_fixed": "logs/case013_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_diff_decode_tb.i_async.SigintFallCheck_A",
+    "<embedded>::prim_diff_decode_tb.i_sync.SigintFallCheck_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 23,
+    "cex": 2,
+    "proven": 21
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "The assertion tests !level_o instead of !fall_o; level_o is held at its previous value during sigint and is high whenever the last decoded level was high. REDESIGNED (the withdrawn attempt is not shipped).",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

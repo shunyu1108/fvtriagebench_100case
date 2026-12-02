@@ -1,0 +1,9 @@
+--- a/edn_main_sm.sv
++++ b/edn_main_sm.sv
+@@ -235,5 +235,5 @@
+ 
+   // This assertion does not have `FpvSecCm` prefix because the sec_cm FPV environment will
+   // blackbox the `prim_sparse_fsm` `state_q` output.
+-  `ASSERT(ErrorStStable_A, state_q != Idle |=> $stable(state_q))
++  `ASSERT(ErrorStStable_A, state_q == Error |=> $stable(state_q))
+ endmodule

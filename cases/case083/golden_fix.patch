@@ -1,0 +1,11 @@
+--- a/cc_fifo_properties.sv
++++ b/cc_fifo_properties.sv
+@@ -112,7 +112,7 @@
+         (writes >= reads));
+     // don't overflow
+     p_no_overflow: assert property (@(posedge clk_i)
+-        ((writes - reads) < FifoSize));
++        ((writes - reads) <= FifoSize));
+ 
+     // do we set fill indicators properly
+     p_empty_iff_balanced: assert property (@(posedge clk_i)

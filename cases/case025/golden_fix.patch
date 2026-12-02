@@ -1,0 +1,19 @@
+--- a/prim_arbiter_fixed.sv
++++ b/prim_arbiter_fixed.sv
+@@ -148,13 +148,13 @@
+   // we can only grant one requester at a time
+   `ASSERT(CheckHotOne_A, $onehot0(gnt_o))
+   // A grant implies that the sink is ready
+-  `ASSERT(GntImpliesReady_A, |gnt_o |=> ready_i)
++  `ASSERT(GntImpliesReady_A, |gnt_o |-> ready_i)
+   // A grant implies that the arbiter asserts valid as well
+-  `ASSERT(GntImpliesValid_A, |gnt_o |=> valid_o)
++  `ASSERT(GntImpliesValid_A, |gnt_o |-> valid_o)
+   // A request and a sink that is ready imply a grant
+   `ASSERT(ReqAndReadyImplyGrant_A, |req_i && ready_i |-> |gnt_o)
+   // A request and a sink that is ready imply a grant
+-  `ASSERT(ReqImpliesValid_A, |req_i |=> valid_o)
++  `ASSERT(ReqImpliesValid_A, |req_i |-> valid_o)
+   // Both conditions above combined and reversed
+   `ASSERT(ReadyAndValidImplyGrant_A, ready_i && valid_o |-> |gnt_o)
+   // Both conditions above combined and reversed

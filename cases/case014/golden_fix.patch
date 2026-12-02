@@ -1,0 +1,11 @@
+--- a/rom_ctrl_fsm.sv
++++ b/rom_ctrl_fsm.sv
+@@ -317,7 +317,7 @@
+ 
+   assign counter_data_rdy = kmac_rom_rdy_i | (state_q inside {ReadingHigh, KmacAhead});
+   assign kmac_rom_vld_o = kmac_rom_vld_q;
+-  assign kmac_rom_last_o = counter_done;
++  assign kmac_rom_last_o = counter_lnt;
+ 
+   // The "last" flag is signalled when we're reading the last word in the first part of the ROM. As
+   // a quick consistency check, this should only happen when the "valid" flag is also high.

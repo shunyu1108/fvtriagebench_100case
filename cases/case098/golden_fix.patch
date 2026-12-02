@@ -1,0 +1,11 @@
+--- a/prim_sha2.sv
++++ b/prim_sha2.sv
+@@ -226,7 +226,7 @@
+     // compute hash_256
+     always_comb begin : compression_256
+       hash256_d = hash256_q;
+-      if (wipe_secret_i && !init_hash) begin
++      if (wipe_secret_i) begin
+         hash256_d = {8{wipe_v_i}};
+       end else if (init_hash) begin
+         hash256_d = digest256_q;

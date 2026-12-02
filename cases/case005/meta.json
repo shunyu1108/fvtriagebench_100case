@@ -1,0 +1,43 @@
+{
+  "case_id": "case005",
+  "dut": "prim_fifo_sync",
+  "bug_file": "prim_fifo_sync.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_missing_guard_term",
+  "target_assertion": "OnlyRvalidWhenNotUnderRst_A",
+  "lines_changed": [
+    "prim_fifo_sync.sv:212"
+  ],
+  "is_multipoint": false,
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 2,
+  "shallow": true,
+  "jasper_log_buggy": "logs/case005_buggy.log",
+  "jasper_log_fixed": "logs/case005_fixed.log",
+  "cex_trace_length_jasper": 4,
+  "target_cex_instances": [
+    "<embedded>::prim_fifo_sync_tb.i_nopass15.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass16.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass7.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_nopass8.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass15.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass16.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass7.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A",
+    "<embedded>::prim_fifo_sync_tb.i_pass8.gen_normal_fifo.OnlyRvalidWhenNotUnderRst_A"
+  ],
+  "buggy_assert_totals": {
+    "total": 195,
+    "cex": 8,
+    "proven": 187
+  },
+  "buggy_collateral_failures": [],
+  "newly_unreachable_covers_in_buggy": [],
+  "fixed_all_proven": true,
+  "notes": "The '~under_rst' reset guard was deleted, leaving the assertion demanding that rvalid_o is permanently high. REDESIGNED (the withdrawn attempt is not shipped).",
+  "multipoint_kind": null,
+  "env_partial": false,
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

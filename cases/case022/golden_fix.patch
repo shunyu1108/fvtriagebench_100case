@@ -1,0 +1,13 @@
+--- a/prim_alert_sender.sv
++++ b/prim_alert_sender.sv
+@@ -116,8 +116,8 @@
+   ) u_decode_ack (
+     .clk_i,
+     .rst_ni,
+-    .diff_pi  ( ack_n      ),
+-    .diff_ni  ( ack_p      ),
++    .diff_pi  ( ack_p      ),
++    .diff_ni  ( ack_n      ),
+     .level_o  ( ack_level  ),
+     .rise_o   (            ),
+     .fall_o   (            ),

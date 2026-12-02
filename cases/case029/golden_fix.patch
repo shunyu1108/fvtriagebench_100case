@@ -1,0 +1,14 @@
+--- a/hmac_core.sv
++++ b/hmac_core.sv
+@@ -502,9 +502,9 @@
+   `ASSERT(ValidDigestSize_A, (hmac_en_i && (sel_msglen == SelOPadMsg)) |->
+       digest_size_i inside {SHA2_256, SHA2_384, SHA2_512})
+ 
+-  // Second round length = block size + the message, as in the first round.
++  // Second round length is a fixed 768 bits (hmac theory_of_operation.md).
+   `ASSERT(OPadMsgLenPerSpec_A,
+       (hmac_en_i && (sel_msglen == SelOPadMsg) && (digest_size_i == SHA2_256)) |->
+-      sha_message_length_o == BlockSizeSHA256in64 + message_length_i)
++      sha_message_length_o == 64'd768)
+ 
+ endmodule

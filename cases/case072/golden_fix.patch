@@ -1,0 +1,11 @@
+--- a/lc_ctrl_signal_decode.sv
++++ b/lc_ctrl_signal_decode.sv
+@@ -69,7 +69,7 @@
+     lc_dft_en                = Off;
+     lc_nvm_debug_en          = Off;
+     lc_hw_debug_clr          = Off;
+-    lc_hw_debug_en           = On;
++    lc_hw_debug_en           = Off;
+     lc_cpu_en                = Off;
+     lc_creator_seed_sw_rw_en = Off;
+     lc_owner_seed_sw_rw_en   = Off;

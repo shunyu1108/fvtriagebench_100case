@@ -1,0 +1,37 @@
+{
+  "case_id": "case027",
+  "dut": "prim_esc_receiver",
+  "bug_file": "prim_esc_receiver.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_response_timed_one_cycle_early",
+  "target_assertion": [
+    "SigIntCheck0_A",
+    "SigIntCheck1_A",
+    "SigIntCheck2_A"
+  ],
+  "lines_changed": [
+    "prim_esc_receiver.sv:271",
+    "prim_esc_receiver.sv:272",
+    "prim_esc_receiver.sv:274"
+  ],
+  "is_multipoint": true,
+  "multipoint_kind": "same_source",
+  "confusion_pair": null,
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case027_buggy.log",
+  "jasper_log_fixed": "logs/case027_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "total": 60,
+    "cex": 3
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "All three sigint checks are shifted one cycle earlier (|=> to |->), as if the receiver reacted combinationally. The response, the FSM state and the escalation request are all registered, so all three fail.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

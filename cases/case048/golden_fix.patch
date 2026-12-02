@@ -1,0 +1,11 @@
+--- a/tlul_sram_byte.sv
++++ b/tlul_sram_byte.sv
+@@ -297,7 +297,7 @@
+           if (byte_wr_txn) begin
+             rd_phase = 1'b1;
+             if (byte_req_ack) begin
+-              state_d = StWriteCmd;
++              state_d = StWaitRd;
+             end
+           end else if (a_ack && mubi4_test_true_loose(rdback_en_q) && !error_i) begin
+             // For reads and full word writes we'll first do the transaction and then do a readback

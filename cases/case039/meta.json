@@ -1,0 +1,31 @@
+{
+  "case_id": "case039",
+  "dut": "sysrst_ctrl_detect",
+  "bug_file": "sysrst_ctrl_detect.sv",
+  "ground_truth": "SVA_BUG",
+  "category": "sva_counter_bound_off_by_one",
+  "target_assertion": "EnterDetectSt_A",
+  "lines_changed": [
+    "sysrst_ctrl_detect.sv:257"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": "B",
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case039_buggy.log",
+  "jasper_log_fixed": "logs/case039_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "total": 16,
+    "cex": 1
+  },
+  "buggy_collateral_failures": [],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "EnterDetectSt_A's guard becomes cnt_q >= cfg_debounce_timer_i - 1, so the assertion demands the state change one count early. The RTL is correct. This BROADENS the antecedent, which strengthens the property and is why it can produce a CEX at all - a narrowing mutation could not (the case018/case036 lesson). Confusion pair B with case038: only this one assertion fails, whereas the DUT-side twin takes three more down with it.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

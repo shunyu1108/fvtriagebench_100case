@@ -1,0 +1,11 @@
+--- a/tlul_sram_byte.sv
++++ b/tlul_sram_byte.sv
+@@ -323,7 +323,7 @@
+           if (sync_fifo_a_size_outputs.pending_txn_cnt == PendingTxnCntW'(1)) begin
+             rd_wait = 1'b1;
+             if (sram_d_ack) begin
+-              state_d = StWaitRd;
++              state_d = StWriteCmd;
+             end
+           end
+         end

@@ -1,0 +1,11 @@
+--- a/prim_lfsr.sv
++++ b/prim_lfsr.sv
+@@ -293,7 +293,7 @@
+     end
+ 
+     // calculate next state using internal XOR feedback and entropy input
+-    assign next_lfsr_state = LfsrDw'(entropy_i) ^ ({LfsrDw{lfsr_q[0]}} & (coeffs ^ 1)) ^ (lfsr_q >> 1);
++    assign next_lfsr_state = LfsrDw'(entropy_i) ^ ({LfsrDw{lfsr_q[0]}} & coeffs) ^ (lfsr_q >> 1);
+ 
+     // lockup condition is all-zero
+     assign lockup = ~(|lfsr_q);

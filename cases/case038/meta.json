@@ -1,0 +1,35 @@
+{
+  "case_id": "case038",
+  "dut": "sysrst_ctrl_detect",
+  "bug_file": "sysrst_ctrl_detect.sv",
+  "ground_truth": "DUT_BUG",
+  "category": "debounce_counter_off_by_one",
+  "target_assertion": "EnterDetectSt_A",
+  "lines_changed": [
+    "sysrst_ctrl_detect.sv:103"
+  ],
+  "is_multipoint": false,
+  "multipoint_kind": null,
+  "confusion_pair": "B",
+  "spec_required": false,
+  "cex_cycle": 3,
+  "shallow": false,
+  "jasper_log_buggy": "logs/case038_buggy.log",
+  "jasper_log_fixed": "logs/case038_fixed.log",
+  "cex_trace_length_jasper": 6,
+  "buggy_assert_totals": {
+    "total": 16,
+    "cex": 4
+  },
+  "buggy_collateral_failures": [
+    "DetectedOut_A",
+    "DetectedPulseOut_A",
+    "EnterStableSt_A"
+  ],
+  "fixed_all_proven": true,
+  "env_partial": false,
+  "notes": "The debounce/detect threshold comparison drops its equality case: cnt_done = (cnt_q >= thresh) becomes (cnt_q > thresh), so the FSM waits one cycle too long at every timer boundary. EnterStableSt_A, DetectedOut_A and DetectedPulseOut_A fail as collateral because cnt_done gates both the debounce and the detect threshold. Confusion pair B with case039: same assertion, opposite ground truth.",
+  "source_repo": "lowRISC/opentitan",
+  "source_commit": null,
+  "source_commit_note": "obtained as a master-branch archive with no git metadata (tree snapshot dated 2026-08-03); the exact upstream commit is not recoverable"
+}

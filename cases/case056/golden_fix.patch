@@ -1,0 +1,11 @@
+--- a/usbdev_linkstate.sv
++++ b/usbdev_linkstate.sv
+@@ -225,7 +225,7 @@
+   end
+ 
+   `ASSERT(LinkStateValid_A, link_state_q inside {LinkDisconnected, LinkPowered,
+-    LinkPoweredSuspended, LinkActiveNoSOF, LinkActive, LinkSuspended}, clk_48mhz_i)
++    LinkPoweredSuspended, LinkResuming, LinkActiveNoSOF, LinkActive, LinkSuspended}, clk_48mhz_i)
+ 
+   always_ff @(posedge clk_48mhz_i or negedge rst_ni) begin
+     if (!rst_ni) begin

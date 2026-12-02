@@ -1,0 +1,11 @@
+--- a/prim_esc_receiver.sv
++++ b/prim_esc_receiver.sv
+@@ -254,7 +254,7 @@
+ 
+   always_ff @(posedge clk_i or negedge rst_ni) begin : p_regs
+     if (!rst_ni) begin
+-      state_q <= Check;
++      state_q <= Idle;
+     end else begin
+       state_q <= state_d;
+     end
